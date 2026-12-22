@@ -1,6 +1,6 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Loader2, ShoppingCart, Sparkles, Hand, MapPin, ArrowRight } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Seo, SITE_URL } from "@/components/Seo";
@@ -35,8 +35,21 @@ function materialsText(product: CatalogProduct): string[] {
     lines.push(product.material || "Ekologiczny gips polimerowy bez szkodliwych substancji");
     lines.push("Wykończenie ręcznie szlifowane i zabezpieczone.");
     lines.push("Każdy egzemplarz ma unikalny rysunek struktury.");
+    lines.push("Drobne różnice wymiarów i wagi są naturalną cechą ręcznego odlewu.");
   }
   return lines;
+}
+
+/** Key specs shown as a visible table; empty fields are skipped. */
+function specRows(product: CatalogProduct): { label: string; value: string }[] {
+  const rows: { label: string; value: string | null | undefined }[] = [
+    { label: "Materiał", value: product.material },
+    { label: "Knot", value: product.type === "Świece" ? product.wick : null },
+    { label: "Wymiary", value: product.dimensions },
+    { label: "Waga", value: product.weight_grams ? `${Math.round(product.weight_grams)} g` : null },
+    { label: "Czas palenia", value: product.burn_time },
+  ];
+  return rows.filter((r): r is { label: string; value: string } => Boolean(r.value));
 }
 
 function careText(product: CatalogProduct): string[] {
@@ -61,6 +74,21 @@ const CatalogProductDetail = () => {
   const { data: product, isLoading } = useCatalogProduct(handle);
   const { data: all = [] } = useCatalogProducts();
   const { add, pendingHandle } = useCatalogAddToCart();
+  const reduceMotion = useReducedMotion();
+
+  // Show a sticky "add to cart" bar on mobile once the main button scrolls out of view.
+  const buyButtonRef = useRef<HTMLButtonElement>(null);
+  const [showStickyBar, setShowStickyBar] = useState(false);
+  useEffect(() => {
+    const el = buyButtonRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setShowStickyBar(!entry.isIntersecting && entry.boundingClientRect.top < 0),
+      { threshold: 0 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [product]);
 
   const crossSell = useMemo(() => (product ? getCrossSell(product, all) : []), [product, all]);
   const similar = useMemo(() => (product ? getSimilar(product, all) : []), [product, all]);
@@ -130,14 +158,14 @@ const CatalogProductDetail = () => {
             <span className="text-foreground">{product.title_pl}</span>
           </nav>
 
-          <div className="grid gap-12 lg:grid-cols-2">
+          <div className="grid gap-8 md:gap-12 lg:grid-cols-2">
             <CatalogGallery
               images={product.image_url ? [product.image_url] : []}
               title={product.title_pl}
             />
 
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
@@ -147,7 +175,7 @@ const CatalogProductDetail = () => {
                   : "Kolekcja: gips polimerowy"}
               </span>
 
-              <h1 className="heading-display mt-4 text-foreground">{product.title_pl}</h1>
+              <h1 className="heading-display mt-3 text-foreground">{product.title_pl}</h1>
 
               <p className="mt-5 font-serif text-3xl text-gold">{formatPrice(product.price_pln)}</p>
 
@@ -169,10 +197,22 @@ const CatalogProductDetail = () => {
                 </p>
               )}
 
+              {specRows(product).length > 0 && (
+                <dl className="mt-8 flex flex-wrap gap-2 text-sm">
+                  {specRows(product).map((row) => (
+                    <div key={row.label} className="min-w-[8.5rem] flex-1 rounded-xl border border-border bg-cream px-4 py-3">
+                      <dt className="text-xs uppercase tracking-[0.14em] text-muted-foreground">{row.label}</dt>
+                      <dd className="mt-1 font-medium text-foreground">{row.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+
               <Button
+                ref={buyButtonRef}
                 variant="luxury"
                 size="xl"
-                className="mt-8 w-full rounded-xl shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card sm:w-auto"
+                className="mt-8 w-full rounded-xl shadow-soft hover:-translate-y-0.5 hover:shadow-card sm:w-auto"
                 onClick={() => add(product)}
                 disabled={isPending}
                 aria-label={`Dodaj do koszyka — ${product.title_pl}`}
@@ -197,24 +237,6 @@ const CatalogProductDetail = () => {
                       {materialsText(product).map((line) => (
                         <li key={line}>• {line}</li>
                       ))}
-                    </ul>
-                  </AccordionContent>
-                </AccordionItem>
-
-                <AccordionItem value="dimensions">
-                  <AccordionTrigger className="text-left font-serif text-lg">
-                    Wymiary i waga
-                  </AccordionTrigger>
-                  <AccordionContent>
-                    <ul className="space-y-2 text-sm leading-relaxed text-muted-foreground">
-                      <li>• Wymiary: {product.dimensions || "podane w opisie produktu"}</li>
-                      <li>
-                        • Waga:{" "}
-                        {product.weight_grams
-                          ? `${product.weight_grams} g`
-                          : "zależna od egzemplarza (rękodzieło)"}
-                      </li>
-                      <li>• Drobne różnice wymiarów są naturalną cechą ręcznego odlewu.</li>
                     </ul>
                   </AccordionContent>
                 </AccordionItem>
@@ -295,6 +317,35 @@ const CatalogProductDetail = () => {
           </div>
         </section>
       )}
+      {/* Mobile sticky add-to-cart bar */}
+      <AnimatePresence>
+        {showStickyBar && (
+          <motion.div
+            initial={{ y: "100%" }}
+            animate={{ y: 0 }}
+            exit={{ y: "100%" }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 shadow-elevated backdrop-blur-md lg:hidden"
+          >
+            <div className="mx-auto flex max-w-xl items-center gap-3">
+              <div className="min-w-0 flex-1">
+                <p className="truncate font-serif text-base">{product.title_pl}</p>
+                <p className="font-serif text-gold">{formatPrice(product.price_pln)}</p>
+              </div>
+              <Button
+                variant="luxury"
+                size="lg"
+                className="shrink-0 rounded-xl px-5"
+                onClick={() => add(product)}
+                disabled={isPending}
+                aria-label={`Dodaj do koszyka — ${product.title_pl}`}
+              >
+                {isPending ? <Loader2 className="h-5 w-5 animate-spin" /> : <><ShoppingCart className="mr-1 h-5 w-5" />Do koszyka</>}
+              </Button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </Layout>
   );
 };

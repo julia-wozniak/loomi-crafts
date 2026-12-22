@@ -29,7 +29,7 @@ export const Footer = () => {
   };
 
   return (
-    <footer className="bg-cream-dark border-t border-border">
+    <footer className="grain bg-cream-dark border-t border-border">
       <div className="luxury-container section-padding">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
           {/* Brand */}
@@ -46,7 +46,7 @@ export const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="p-2 rounded-full bg-secondary hover:bg-foreground hover:text-background transition-all duration-300"
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-secondary transition-[background-color,color,transform] duration-300 hover:bg-foreground hover:text-background active:scale-95"
               >
                 <Instagram className="w-5 h-5" />
               </a>
@@ -55,7 +55,7 @@ export const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="TikTok"
-                className="p-2 rounded-full bg-secondary hover:bg-foreground hover:text-background transition-all duration-300"
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-secondary transition-[background-color,color,transform] duration-300 hover:bg-foreground hover:text-background active:scale-95"
               >
                 <TikTokIcon />
               </a>

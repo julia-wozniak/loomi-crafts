@@ -21,8 +21,8 @@ export const LanguageSwitcher = () => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="sm" className="gap-2 text-white/85 hover:text-white hover:bg-white/10 text-lg">
-          <span>{currentLang?.flag}</span>
+        <Button variant="ghost" size="icon" className="h-11 w-11 rounded-full text-white/85 hover:text-white hover:bg-white/10 text-lg" aria-label={`Język: ${currentLang?.name}. Zmień język`}>
+          <span aria-hidden="true">{currentLang?.flag}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="bg-background border-border">
