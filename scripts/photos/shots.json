@@ -18,7 +18,7 @@
       "id": "cat-candles",
       "slot": "src/assets/hero-1.jpg (homepage category tile: candles)",
       "aspect": "4:3",
-      "refs": ["local:src/assets/hero-1.jpg"],
+      "refs": ["local:scripts/photos/refs/hero-1.jpg"],
       "ref_notes": [
         "three beeswax candles: a round bubble candle, a tall ribbed pillar with a pointed top and a slim wavy twisted candle"
       ],
@@ -28,7 +28,7 @@
       "id": "cat-trays",
       "slot": "src/assets/hero-2.jpg (homepage category tile: trays)",
       "aspect": "4:3",
-      "refs": ["local:src/assets/hero-3.jpg", "rozgwiazda-marmur", "taca-owalna-white-marble"],
+      "refs": ["local:scripts/photos/refs/hero-3.jpg", "rozgwiazda-marmur", "taca-owalna-white-marble"],
       "ref_notes": [
         "a round cream gypsum tray with a bubble-bead rim and grey-black marble veining",
         "a star-shaped gypsum tray with taupe and cream marble veining",
@@ -62,7 +62,7 @@
       "id": "step-pour",
       "slot": "homepage story step 2 + About process image (currently about-hero-workshop.jpg)",
       "aspect": "4:5",
-      "refs": ["local:src/assets/hero-1.jpg"],
+      "refs": ["local:scripts/photos/refs/hero-1.jpg"],
       "ref_notes": [
         "finished beeswax candles (bubble, ribbed pointed pillar, wavy twist) to show standing next to the work"
       ],
@@ -93,7 +93,7 @@
       "id": "about-hero",
       "slot": "src/assets/about-hero-workshop.jpg (About page full-width hero, text over the lower left)",
       "aspect": "16:9",
-      "refs": ["local:src/assets/hero-1.jpg", "taca-owalna-white-marble", "podstawka-serce"],
+      "refs": ["local:scripts/photos/refs/hero-1.jpg", "taca-owalna-white-marble", "podstawka-serce"],
       "ref_notes": [
         "three finished beeswax candles (bubble, ribbed pointed pillar, wavy twist)",
         "an oval gypsum tray with taupe and white marble veining",

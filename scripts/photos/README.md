@@ -3,7 +3,7 @@
 Real product photos go in as references, and new scenes in the site palette come out.
 
 - `generate_scenes.py`: generates the shots from `shots.json` (`--dry-run`, `--only`, `--variants`, `--size`, `--upscale`, `--list-models`).
-- `shots.json`: shared style block + one entry per site slot (refs = catalog handles or `local:` paths).
+- `shots.json`: shared style block + one entry per site slot (refs = catalog handles or `local:` paths; studio photos used as refs live in `refs/`).
 - `export.py review`: builds `.tmp/photos/review.html` (reference next to variants).
 - `export.py export picks.json`: writes the chosen variants to `src/assets/scene-*.webp`.
 
