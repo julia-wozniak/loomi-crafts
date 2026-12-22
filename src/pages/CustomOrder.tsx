@@ -79,7 +79,7 @@ const CustomOrder = () => {
 
   return (
     <Layout>
-      <section className="section-padding bg-background">
+      <section className="page-hero bg-background">
         <div className="luxury-container">
           <div className="max-w-3xl mx-auto text-center">
             <motion.span initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-sm font-medium tracking-[0.2em] uppercase text-gold mb-6 block">
@@ -96,7 +96,7 @@ const CustomOrder = () => {
         </div>
       </section>
 
-      <section className="section-padding bg-cream">
+      <section className="section-compact bg-cream">
         <div className="luxury-container">
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="max-w-2xl mx-auto">
             {isSuccess ? (

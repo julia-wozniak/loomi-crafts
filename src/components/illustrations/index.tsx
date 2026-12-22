@@ -33,7 +33,7 @@ const Frame = ({
     strokeLinejoin="round"
     aria-hidden="true"
     focusable="false"
-    className={className ?? 'block w-full max-w-md mx-auto mt-12 text-foreground'}
+    className={className ?? 'block w-full max-w-[18rem] md:max-w-xs mx-auto mt-8 text-foreground'}
     {...(rest as object)}
   >
     {children}

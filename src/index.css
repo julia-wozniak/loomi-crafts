@@ -159,6 +159,15 @@
     @apply py-16 md:py-24 lg:py-32;
   }
 
+  /* Tighter rhythm for text pages (info, blog, forms) */
+  .page-hero {
+    @apply pt-12 pb-10 md:pt-16 md:pb-12 lg:pt-20 lg:pb-14;
+  }
+
+  .section-compact {
+    @apply py-10 md:py-14 lg:py-16;
+  }
+
   .heading-display {
     font-family: var(--font-serif);
     font-weight: 400;
