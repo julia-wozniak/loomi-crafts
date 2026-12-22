@@ -471,6 +471,11 @@ const translations: Record<Language, Record<string, string>> = {
     'beeswax.why.p2': 'Świece z wosku pszczelego są proste, naturalne i tworzone z uważnością – dokładnie takie, jakie sama chciałabym mieć w swoim domu.',
 
 
+    'notFound.subtitle': 'Błąd 404',
+    'notFound.title': 'Ta świeca już zgasła',
+    'notFound.description': 'Strona, której szukasz, nie istnieje albo została przeniesiona. Zajrzyj do sklepu albo wróć na stronę główną.',
+    'notFound.home': 'Strona główna',
+    'notFound.shop': 'Zobacz produkty',
     'candleCare.subtitle': 'Poradnik',
     'candleCare.title': 'Jak prawidłowo palić świece?',
     'candleCare.description': 'Świece z wosku pszczelego pali się podobnie jak inne świece naturalne, ale kilka zasad pomaga, żeby paliły się równo, długo i bezpiecznie.',
@@ -1069,6 +1074,11 @@ const translations: Record<Language, Record<string, string>> = {
     'beeswax.why.p2': 'Beeswax candles are simple, natural, and made with care – exactly the kind I\'d want in my own home.',
 
     // Candle Care page
+    'notFound.subtitle': 'Error 404',
+    'notFound.title': 'This candle has gone out',
+    'notFound.description': 'The page you are looking for does not exist or has moved. Browse the shop or go back to the homepage.',
+    'notFound.home': 'Homepage',
+    'notFound.shop': 'Browse products',
     'candleCare.subtitle': 'Guide',
     'candleCare.title': 'How to burn candles properly?',
     'candleCare.description': 'Beeswax candles are burned similarly to other natural candles, but a few rules help them burn evenly, longer and safely.',

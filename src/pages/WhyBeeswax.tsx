@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Layout } from '@/components/layout/Layout';
+import { BeeswaxIllustration } from '@/components/illustrations';
 import { Flame, Heart, Leaf, Shield, Sparkles, Clock, Droplets } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
@@ -26,6 +27,7 @@ const WhyBeeswax = () => {
             <motion.p initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }} className="text-elegant mt-4">
               {t('beeswax.intro2')}
             </motion.p>
+            <BeeswaxIllustration />
           </div>
         </div>
       </section>

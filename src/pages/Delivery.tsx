@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Layout } from '@/components/layout/Layout';
+import { DeliveryIllustration } from '@/components/illustrations';
 import { Truck, Clock, MapPin, CreditCard } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
@@ -14,6 +15,7 @@ const Delivery = () => {
             <motion.span initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-sm font-medium tracking-[0.2em] uppercase text-gold mb-6 block">{t('delivery.subtitle')}</motion.span>
             <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="heading-display text-foreground mb-6">{t('delivery.title')}</motion.h1>
             <motion.p initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }} className="text-elegant">{t('delivery.description')}</motion.p>
+            <DeliveryIllustration />
           </div>
         </div>
       </section>
