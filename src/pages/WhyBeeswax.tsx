@@ -1,21 +1,11 @@
-import type { ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { Layout } from '@/components/layout/Layout';
 import { BeeswaxIllustration } from '@/components/illustrations';
-import { Flame, Heart, Leaf, Shield, Sparkles, type LucideIcon } from 'lucide-react';
+import { Flame, Heart, Leaf, Shield, Sparkles } from 'lucide-react';
+import { TopicCards } from '@/components/TopicCards';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 const sectionAnim = { initial: { opacity: 0, y: 30 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true }, transition: { duration: 0.6 } };
-
-const ReasonCard = ({ icon: Icon, title, children }: { icon: LucideIcon; title: string; children: ReactNode }) => (
-  <motion.div {...sectionAnim} className="bg-background rounded-[3px] border border-border p-6 lg:p-8">
-    <div className="flex items-center gap-3 mb-4">
-      <div className="w-11 h-11 shrink-0 rounded-full bg-secondary flex items-center justify-center"><Icon className="w-5 h-5 text-gold" /></div>
-      <h2 className="font-serif text-2xl font-medium">{title}</h2>
-    </div>
-    <div className="space-y-3 text-muted-foreground leading-relaxed">{children}</div>
-  </motion.div>
-);
 
 const WhyBeeswax = () => {
   const { t } = useLanguage();
@@ -46,25 +36,15 @@ const WhyBeeswax = () => {
       {/* Four reasons in one grid */}
       <section className="section-compact bg-cream">
         <div className="luxury-container">
-          <div className="grid gap-5 md:grid-cols-2 lg:gap-6 max-w-5xl mx-auto">
-            <ReasonCard icon={Sparkles} title={t('beeswax.light.title')}>
-              <p>{t('beeswax.light.p1')}</p>
-              <p>{t('beeswax.light.p2')}</p>
-            </ReasonCard>
-            <ReasonCard icon={Shield} title={t('beeswax.safe.title')}>
-              <p>{t('beeswax.safe.p1')}</p>
-              <p>{t('beeswax.safe.p2')}</p>
-              <p>{t('beeswax.safe.p3')}</p>
-            </ReasonCard>
-            <ReasonCard icon={Flame} title={t('beeswax.clean.title')}>
-              <p>{t('beeswax.clean.p1')}</p>
-              <p>{t('beeswax.clean.p2')}</p>
-            </ReasonCard>
-            <ReasonCard icon={Leaf} title={t('beeswax.pure.title')}>
-              <p>{t('beeswax.pure.p1')}</p>
-              <p className="text-foreground font-medium">{t('beeswax.pure.p2')}</p>
-            </ReasonCard>
-          </div>
+          <TopicCards
+            className="max-w-5xl mx-auto"
+            topics={[
+              { id: 'light', icon: Sparkles, title: t('beeswax.light.title'), content: <><p>{t('beeswax.light.p1')}</p><p>{t('beeswax.light.p2')}</p></> },
+              { id: 'safe', icon: Shield, title: t('beeswax.safe.title'), content: <><p>{t('beeswax.safe.p1')}</p><p>{t('beeswax.safe.p2')}</p><p>{t('beeswax.safe.p3')}</p></> },
+              { id: 'clean', icon: Flame, title: t('beeswax.clean.title'), content: <><p>{t('beeswax.clean.p1')}</p><p>{t('beeswax.clean.p2')}</p></> },
+              { id: 'pure', icon: Leaf, title: t('beeswax.pure.title'), content: <><p>{t('beeswax.pure.p1')}</p><p className="text-foreground font-medium">{t('beeswax.pure.p2')}</p></> },
+            ]}
+          />
         </div>
       </section>
 
@@ -77,14 +57,14 @@ const WhyBeeswax = () => {
               <h2 className="font-serif text-2xl md:text-3xl font-medium">{t('beeswax.care.title')}</h2>
             </div>
             <p className="text-muted-foreground mb-6 max-w-3xl">{t('beeswax.care.intro')}</p>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {['first', 'next', 'time', 'place', 'extinguish', 'store'].map((key) => (
-                <div key={key} className="bg-cream rounded-[3px] p-5 border border-border">
-                  <h3 className="font-serif text-lg font-medium text-foreground mb-1.5">{t(`beeswax.care.${key}.title`)}</h3>
-                  <p className="text-sm leading-relaxed text-muted-foreground">{t(`beeswax.care.${key}.desc`)}</p>
-                </div>
-              ))}
-            </div>
+            <TopicCards
+              variant="compact"
+              topics={['first', 'next', 'time', 'place', 'extinguish', 'store'].map((key) => ({
+                id: key,
+                title: t(`beeswax.care.${key}.title`),
+                content: <p>{t(`beeswax.care.${key}.desc`)}</p>,
+              }))}
+            />
           </motion.div>
         </div>
       </section>

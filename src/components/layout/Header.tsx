@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Menu, X, ChevronDown, ArrowRight } from "lucide-react";
@@ -196,7 +197,10 @@ export const Header = () => {
             </div>
           </div>
         </div>
+      </header>
 
+      {/* Rendered into <body>: the header's backdrop-blur would otherwise trap this fixed panel inside the 64px bar. */}
+      {createPortal(
         <AnimatePresence>
           {isMenuOpen && (
             <motion.div
@@ -205,7 +209,7 @@ export const Header = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
-              className="fixed inset-x-0 bottom-0 overflow-y-auto border-t border-border bg-background lg:hidden"
+              className="fixed inset-x-0 bottom-0 z-50 overflow-y-auto overscroll-contain border-t border-border bg-background lg:hidden"
               style={{ top: menuTop }}
             >
               <nav aria-label="Menu mobilne" className="luxury-container flex flex-col pb-10 pt-6">
@@ -240,8 +244,9 @@ export const Header = () => {
               </nav>
             </motion.div>
           )}
-        </AnimatePresence>
-      </header>
+        </AnimatePresence>,
+        document.body,
+      )}
     </>
   );
 };
