@@ -32,3 +32,4 @@ dist-ssr
 
 # Regenerable intermediates (photo tool)
 .tmp/
+__pycache__/
