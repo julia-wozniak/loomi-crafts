@@ -1,215 +1,323 @@
-import { motion, useReducedMotion } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
-import { Layout } from '@/components/layout/Layout';
-import { ArrowRight, Leaf, Hand, Sparkles } from 'lucide-react';
-import { useLanguage } from '@/contexts/LanguageContext';
-import { useCatalogProducts } from '@/hooks/useCatalog';
-import { CatalogProductCard } from '@/components/catalog/CatalogProductCard';
-import { Skeleton } from '@/components/ui/skeleton';
-import TikTokSection from '@/components/TikTokSection';
-import HeroCarousel from '@/components/HeroCarousel';
-import BeeswaxStory from '@/components/home/BeeswaxStory';
+import { useMemo } from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight, Plus } from "lucide-react";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { Layout } from "@/components/layout/Layout";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { useCatalogProducts } from "@/hooks/useCatalog";
+import { useCartStore } from "@/stores/cartStore";
+import { CatalogProductCard } from "@/components/catalog/CatalogProductCard";
+import TikTokSection from "@/components/TikTokSection";
+import { formatDimensions, formatPrice, type CatalogProduct } from "@/lib/catalog/types";
+import { getOptimizedImageUrl } from "@/lib/images";
+import {
+  FEATURED_HANDLES,
+  PAIRING_HANDLES,
+  SUBCATEGORIES,
+  groupProducts,
+  subcategoryOf,
+  type SubcategoryId,
+} from "@/lib/catalog/families";
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+import hero720 from "@/assets/home-hero-720.webp";
+import hero1200 from "@/assets/home-hero-1200.webp";
+import pairingImg from "@/assets/home-pairing.webp";
+import candlesImg from "@/assets/hero-1.jpg";
+import traysImg from "@/assets/hero-2.jpg";
+import figurinesImg from "@/assets/about-closing-mood.webp";
+import apiaryImg from "@/assets/about-apiary.jpg";
+import pourImg from "@/assets/about-hero-workshop.jpg";
+import gypsumImg from "@/assets/hero-3.jpg";
+import glowImg from "@/assets/about-gypsum-tray.jpg";
+import handsImg from "@/assets/about-beeswax-rolling.webp";
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
+const CATEGORY_IMAGES: Record<SubcategoryId, string> = {
+  candles: candlesImg,
+  trays: traysImg,
+  figurines: figurinesImg,
 };
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
-};
+const STORY = [
+  { key: "story.step1", image: apiaryImg },
+  { key: "story.step2", image: pourImg },
+  { key: "story.step3", image: gypsumImg },
+  { key: "story.step4", image: glowImg },
+];
+
+/** Polish plural for "wzór": 1 wzór, 2–4 wzory, 5+ wzorów (12–14 wzorów). */
+function patterns(n: number) {
+  if (n === 1) return "1 wzór";
+  const last = n % 10;
+  const lastTwo = n % 100;
+  return last >= 2 && last <= 4 && (lastTwo < 12 || lastTwo > 14) ? `${n} wzory` : `${n} wzorów`;
+}
+
+const SectionHead = ({ title, link, linkLabel }: { title: string; link?: string; linkLabel?: string }) => (
+  <div className="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-10">
+    <h2 className="heading-section max-w-2xl">{title}</h2>
+    {link && (
+      <Link to={link} className="inline-flex min-h-11 items-center gap-2 text-[0.95rem] font-medium hover:text-gold">
+        {linkLabel} <ArrowRight className="h-4 w-4" />
+      </Link>
+    )}
+  </div>
+);
+
+const PairingProduct = ({ product }: { product: CatalogProduct }) => (
+  <Link to={`/pages/collections/${product.handle}`} className="group flex items-center gap-4">
+    <span className="h-24 w-20 shrink-0 overflow-hidden rounded-[3px] bg-mineral/60 sm:h-28 sm:w-24">
+      {product.image_url && (
+        <img src={getOptimizedImageUrl(product.image_url, 240)} alt="" loading="lazy" className="h-full w-full object-cover" />
+      )}
+    </span>
+    <span className="min-w-0">
+      <span className="block text-sm text-muted-foreground">{product.type === "Świece" ? "Świeca" : "Podstawka"}</span>
+      <span className="block font-serif text-xl leading-tight group-hover:text-gold">{product.title_pl}</span>
+      <span className="mt-1 block text-[0.95rem]">
+        {formatPrice(product.price_pln)}
+        {product.dimensions ? <span className="text-muted-foreground"> · {formatDimensions(product.dimensions)}</span> : null}
+      </span>
+    </span>
+  </Link>
+);
 
 const Index = () => {
-  const { t, tRich } = useLanguage();
-  const reduceMotion = useReducedMotion();
-  const { data: catalog, isLoading } = useCatalogProducts();
-  const featured = (catalog ?? []).filter((p) => p.image_url).slice(0, 8);
+  const { t } = useLanguage();
+  const { data: catalog = [], isLoading } = useCatalogProducts();
+  const addItem = useCartStore((s) => s.addItem);
 
-  const features = [
-    { icon: Hand, title: t('features.handmade.title'), description: tRich('features.handmade.description') },
-    { icon: Leaf, title: t('features.natural.title'), description: tRich('features.natural.description') },
-    { icon: Sparkles, title: t('features.design.title'), description: tRich('features.design.description') },
-  ];
+  const groups = useMemo(() => groupProducts(catalog.filter((p) => p.image_url)), [catalog]);
 
-  const reveal = reduceMotion ? {} : { initial: 'hidden' as const, whileInView: 'visible' as const };
+  const featured = useMemo(() => {
+    const picks = FEATURED_HANDLES.map((h) => catalog.find((p) => p.handle === h && p.image_url)).filter(
+      (p): p is CatalogProduct => Boolean(p),
+    );
+    // Fall back to the curated sort order when picks are missing.
+    const list = picks.length >= 4 ? picks : catalog.filter((p) => p.image_url).slice(0, 8);
+    return list.map((p) => ({ product: p, group: groups.find((g) => g.options.some((o) => o.product.handle === p.handle)) }));
+  }, [catalog, groups]);
+
+  const counts = useMemo(() => {
+    const c: Record<SubcategoryId, number> = { candles: 0, trays: 0, figurines: 0 };
+    for (const g of groups) c[subcategoryOf(g.lead)] += 1;
+    return c;
+  }, [groups]);
+
+  const candle = catalog.find((p) => p.handle === PAIRING_HANDLES.candle);
+  const tray = catalog.find((p) => p.handle === PAIRING_HANDLES.tray);
+
+  const addPair = () => {
+    if (!candle || !tray) return;
+    addItem(candle);
+    addItem(tray);
+    toast.success("Dodano oba produkty do koszyka", { description: `${candle.title_pl} + ${tray.title_pl}` });
+  };
 
   return (
     <Layout>
-      {/* Hero */}
-      <section className="glow-warm grain relative overflow-hidden">
-        <div className="luxury-container w-full py-6 sm:py-10 lg:flex lg:min-h-[calc(100svh-5rem)] lg:items-center lg:py-16">
-          <div className="grid w-full items-center gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
-            <motion.div
-              initial={reduceMotion ? false : { opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1, ease: EASE }}
-              className="relative lg:order-2"
-            >
-              <HeroCarousel className="aspect-[16/11] rounded-2xl sm:aspect-[16/10] lg:aspect-square" />
-              <div aria-hidden className="absolute -bottom-10 -left-10 -z-10 hidden h-56 w-56 rounded-full bg-gold/15 blur-3xl lg:block" />
-            </motion.div>
-
-            <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 32 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: EASE }}
-              className="max-w-2xl lg:order-1"
-            >
-              <span className="eyebrow mb-4 lg:mb-6">{t('hero.subtitle')}</span>
-              <h1 className="heading-display mb-4 text-foreground">{t('hero.h1')}</h1>
-              <p className="mb-4 font-serif text-lg italic text-muted-foreground sm:text-xl">{t('hero.title')}</p>
-              <p className="text-elegant mb-8 max-w-xl lg:mb-10">{t('hero.description')}</p>
-              <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
-                <Button variant="hero" size="xl" asChild className="rounded-xl shadow-card hover:-translate-y-0.5">
-                  <Link to="/pages/collections">
-                    {t('hero.cta.collection')}
-                    <ArrowRight className="ml-1 h-5 w-5" />
-                  </Link>
-                </Button>
-                <Button variant="hero-outline" size="xl" asChild className="rounded-xl">
-                  <Link to="/pages/custom-order">{t('hero.cta.custom')}</Link>
-                </Button>
-              </div>
-            </motion.div>
+      {/* Hero: editorial split, photo bleeds to the right edge */}
+      <section className="grid lg:min-h-[calc(100svh-6.75rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+        <div className="order-2 flex flex-col justify-center px-5 pb-12 pt-8 sm:px-8 lg:order-1 lg:py-16 lg:pl-[max(3rem,calc((100vw-1360px)/2+3rem))] lg:pr-16">
+          <p className="eyebrow">{t("hero.subtitle")}</p>
+          <h1 className="heading-display mt-3 max-w-[14ch] lg:text-[clamp(3rem,1rem+3.4vw,4.75rem)]">
+            Świece z wosku pszczelego i gipsowe podstawki
+          </h1>
+          <p className="mt-3 font-serif text-xl italic text-muted-foreground md:text-2xl">robione ręcznie, w małych partiach</p>
+          <p className="mt-6 max-w-md text-[1.05rem] leading-relaxed text-muted-foreground">{t("hero.description")}</p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Button variant="luxury" size="xl" asChild>
+              <Link to="/pages/collections">
+                Zobacz sklep <ArrowRight className="h-5 w-5" />
+              </Link>
+            </Button>
+            <a href="#jak-powstaja" className="link-underline inline-flex min-h-11 items-center text-[0.95rem] font-medium">
+              Jak powstają
+            </a>
           </div>
+          <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
+            <li>100% wosk pszczeli</li>
+            <li>Gips polimerowy</li>
+            <li>Wysyłka w 2–4 dni robocze</li>
+          </ul>
+        </div>
+        <div className="relative order-1 aspect-[5/4] bg-mineral sm:aspect-[16/10] lg:order-2 lg:aspect-auto">
+          <img
+            src={hero1200}
+            srcSet={`${hero720} 720w, ${hero1200} 1200w`}
+            sizes="(min-width: 1024px) 55vw, 100vw"
+            alt="Zapalone skręcane świece z wosku pszczelego Loomi Crafts na drewnianym stole"
+            className="absolute inset-0 h-full w-full object-cover object-[50%_60%]"
+            fetchPriority="high"
+            width={1200}
+            height={1697}
+          />
         </div>
       </section>
 
-      {/* Features */}
-      <section className="bg-background py-12 lg:py-16">
+      {/* Shop by category */}
+      <section className="section-padding">
         <div className="luxury-container">
-          <motion.ul
-            variants={containerVariants}
-            {...reveal}
-            viewport={{ once: true, margin: '-80px' }}
-            className="grid gap-4 md:grid-cols-3 md:gap-8"
-          >
-            {features.map((feature) => (
-              <motion.li
-                key={feature.title}
-                variants={itemVariants}
-                className="flex items-start gap-4 rounded-2xl bg-cream p-5 shadow-soft md:flex-col md:items-center md:p-8 md:text-center"
+          <SectionHead title="Od czego zaczniesz?" link="/pages/collections" linkLabel="Cały sklep" />
+          <div className="snap-row -mx-5 px-5 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 lg:grid-cols-[1.25fr_1fr] lg:grid-rows-2">
+            {SUBCATEGORIES.map((sub, i) => (
+              <Link
+                key={sub.id}
+                to={`/pages/collections?c=${sub.id}`}
+                className={`group relative w-[78%] overflow-hidden rounded-[3px] bg-mineral sm:w-auto ${
+                  i === 0 ? "aspect-[4/5] sm:col-span-2 sm:aspect-[16/9] lg:col-span-1 lg:row-span-2 lg:aspect-auto" : "aspect-[4/5] sm:aspect-[4/3] lg:aspect-[16/9]"
+                }`}
               >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-secondary md:h-16 md:w-16">
-                  <feature.icon className="h-6 w-6 text-gold md:h-7 md:w-7" aria-hidden />
-                </div>
-                <div>
-                  <h2 className="font-serif text-lg font-medium md:mb-2 md:text-xl">{feature.title}</h2>
-                  <p className="text-sm text-muted-foreground md:text-base">{feature.description}</p>
-                </div>
-              </motion.li>
+                <img
+                  src={CATEGORY_IMAGES[sub.id]}
+                  alt=""
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-spring group-hover:scale-[1.03]"
+                />
+                <span className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/5 to-transparent" />
+                <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-background md:p-7">
+                  <span>
+                    <span className="block font-serif text-3xl leading-tight md:text-4xl">{sub.short}</span>
+                    {counts[sub.id] > 0 && <span className="text-sm text-background/80">{patterns(counts[sub.id])}</span>}
+                  </span>
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-background/90 text-foreground transition-transform duration-300 group-hover:translate-x-1">
+                    <ArrowRight className="h-5 w-5" />
+                  </span>
+                </span>
+              </Link>
             ))}
-          </motion.ul>
+          </div>
         </div>
       </section>
 
-      {/* Featured products */}
-      <section className="grain section-padding bg-cream">
-        <div className="luxury-container">
-          <div className="mb-10 flex flex-col gap-4 md:mb-14 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-2xl">
-              <span className="eyebrow mb-3">{t('products.subtitle')}</span>
-              <h2 className="heading-section text-foreground">{t('products.title')}</h2>
-              <p className="mt-3 text-muted-foreground">{t('products.description')}</p>
+      {/* Najpiękniej razem: candle + tray */}
+      {candle && tray && (
+        <section className="bg-card">
+          <div className="grid lg:grid-cols-2">
+            <div className="relative aspect-[4/3] bg-mineral lg:aspect-auto lg:min-h-[38rem]">
+              <img src={pairingImg} alt="Świeca na gipsowej podstawce w kształcie serca" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
             </div>
-            <Link
-              to="/pages/collections"
-              className="link-underline hidden shrink-0 items-center gap-2 py-1 text-sm font-medium text-gold md:inline-flex"
-            >
-              {t('products.cta')}
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+            <div className="flex flex-col justify-center px-5 py-14 sm:px-8 lg:px-16 lg:py-20">
+              <p className="eyebrow">Najpiękniej razem</p>
+              <h2 className="heading-section mt-2 max-w-md">Świeca stoi na gipsie. Blat zostaje czysty.</h2>
+              <p className="mt-4 max-w-md text-muted-foreground">
+                Ciepły wosk i chłodny, marmurkowy gips. Podstawka łapie krople wosku i zamienia świecę w małą kompozycję na stół,
+                komodę albo parapet.
+              </p>
+              <div className="mt-8 space-y-4">
+                <PairingProduct product={candle} />
+                <div className="flex items-center gap-3 pl-6 text-muted-foreground" aria-hidden>
+                  <Plus className="h-4 w-4" />
+                </div>
+                <PairingProduct product={tray} />
+              </div>
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border pt-6">
+                <Button variant="honey" size="xl" onClick={addPair}>
+                  Dodaj oba · {formatPrice(candle.price_pln + tray.price_pln)}
+                </Button>
+                <Link to="/pages/collections?c=trays" className="link-underline inline-flex min-h-11 items-center text-[0.95rem] font-medium">
+                  Inne podstawki
+                </Link>
+              </div>
+            </div>
           </div>
+        </section>
+      )}
 
+      {/* Picks */}
+      <section className="section-padding">
+        <div className="luxury-container">
+          <SectionHead title="Ulubione z pracowni" link="/pages/collections" linkLabel="Zobacz wszystko" />
           {isLoading ? (
-            <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-              {[1, 2, 3, 4].map((i) => (
+            <div className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 xl:gap-x-6">
+              {Array.from({ length: 4 }, (_, i) => (
                 <div key={i} className="space-y-3">
-                  <Skeleton className="aspect-[4/5] rounded-xl" />
-                  <Skeleton className="h-4 w-20" />
+                  <Skeleton className="aspect-[4/5] rounded-[3px]" />
                   <Skeleton className="h-5 w-32" />
                 </div>
               ))}
             </div>
-          ) : featured.length === 0 ? (
-            <p className="py-12 text-center text-muted-foreground">{t('products.empty') || 'Brak produktów'}</p>
           ) : (
-            <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-6 lg:grid-cols-4">
-              {featured.map((product) => (
-                <CatalogProductCard key={product.id} product={product} compact />
+            <div className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 xl:gap-x-6">
+              {featured.map(({ product, group }) => (
+                <CatalogProductCard key={product.id} product={product} group={group} />
               ))}
             </div>
           )}
+        </div>
+      </section>
 
-          <div className="mt-10 text-center md:hidden">
-            <Button variant="luxury-outline" size="lg" asChild className="w-full rounded-xl sm:w-auto">
-              <Link to="/pages/collections">
-                {t('products.cta')}
-                <ArrowRight className="ml-1 h-4 w-4" />
+      {/* From hive to flame: one screen, not four */}
+      <section id="jak-powstaja" className="section-padding scroll-mt-24 bg-card">
+        <div className="luxury-container">
+          <div className="mb-10 grid gap-4 lg:grid-cols-2 lg:items-end">
+            <div>
+              <p className="eyebrow">{t("story.eyebrow")}</p>
+              <h2 className="heading-section mt-2">{t("story.title")}</h2>
+            </div>
+            <p className="max-w-lg text-muted-foreground lg:justify-self-end">Każdy egzemplarz przechodzi przez moje ręce kilka razy, od surowego wosku do gotowej podstawki.</p>
+          </div>
+          <ol className="snap-row -mx-5 px-5 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+            {STORY.map((step, i) => (
+              <li key={step.key} className="w-[78%] sm:w-auto">
+                <div className="aspect-[4/5] overflow-hidden rounded-[3px] bg-mineral">
+                  <img src={step.image} alt="" loading="lazy" className="h-full w-full object-cover" />
+                </div>
+                <p className="mt-4 text-sm text-gold">Krok {i + 1}</p>
+                <h3 className="mt-1 font-serif text-2xl">{t(`${step.key}.title`)}</h3>
+                <p className="mt-2 text-[0.95rem] leading-relaxed text-muted-foreground">{t(`${step.key}.text`)}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Maker note */}
+      <section className="section-padding">
+        <div className="luxury-container grid items-center gap-10 lg:grid-cols-[5fr_7fr] lg:gap-20">
+          <div className="aspect-[4/5] overflow-hidden rounded-[3px] bg-mineral">
+            <img src={handsImg} alt="Dłonie zwijające świecę z arkusza wosku pszczelego" loading="lazy" className="h-full w-full object-cover" />
+          </div>
+          <div>
+            <p className="eyebrow">{t("about.subtitle")}</p>
+            <blockquote className="mt-4 font-serif text-[clamp(1.75rem,1.2rem+2vw,2.75rem)] leading-[1.15]">
+              „{t("about.title")}”
+            </blockquote>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">{t("about.description")}</p>
+            <Button variant="luxury-outline" size="lg" asChild className="mt-8">
+              <Link to="/pages/about">
+                {t("about.cta")} <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
           </div>
         </div>
       </section>
 
-      {/* Immersive story */}
-      <BeeswaxStory />
-
-      {/* About teaser */}
-      <section className="section-padding bg-background">
-        <div className="luxury-container">
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, ease: EASE }}
-            className="mx-auto max-w-3xl text-center"
-          >
-            <span className="eyebrow mb-4">{t('about.subtitle')}</span>
-            <h2 className="heading-section mb-6 text-foreground">{t('about.title')}</h2>
-            <p className="text-elegant mb-8">{t('about.description')}</p>
-            <Button variant="luxury" size="lg" asChild className="rounded-xl">
-              <Link to="/pages/about">
-                {t('about.cta')}
-                <ArrowRight className="ml-1 h-4 w-4" />
-              </Link>
+      {/* Gifts and custom orders */}
+      <section className="bg-foreground py-16 text-background md:py-24">
+        <div className="luxury-container grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+          <div>
+            <p className="text-sm text-gold-light">Na prezent albo na zamówienie</p>
+            <h2 className="heading-section mt-2 max-w-xl">{t("cta.title")}</h2>
+            <p className="mt-4 max-w-xl text-background/75">{t("cta.description")}</p>
+          </div>
+          <div className="flex flex-wrap gap-3 lg:justify-end">
+            <Button variant="honey" size="xl" asChild>
+              <Link to="/pages/custom-order">{t("cta.button")}</Link>
             </Button>
-          </motion.div>
+            <Button
+              size="xl"
+              asChild
+              className="border border-background/40 bg-transparent text-background hover:bg-background hover:text-foreground"
+            >
+              <Link to="/pages/collections?c=candles">Świece na prezent</Link>
+            </Button>
+          </div>
         </div>
       </section>
 
       <TikTokSection />
-
-      {/* Closing CTA */}
-      <section className="relative overflow-hidden bg-foreground py-16 text-background lg:py-24">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute left-1/2 top-0 h-[28rem] w-[28rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,hsl(38_80%_62%/0.35),transparent_65%)] blur-2xl"
-        />
-        <div className="luxury-container relative text-center">
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, ease: EASE }}
-          >
-            <h2 className="heading-section mb-6">{t('cta.title')}</h2>
-            <p className="mx-auto mb-10 max-w-2xl text-lg text-background/70">{t('cta.description')}</p>
-            <Button
-              variant="outline"
-              size="xl"
-              className="rounded-xl border-2 border-gold-light bg-transparent font-medium tracking-wide text-gold-light hover:bg-gold-light hover:text-foreground"
-              asChild
-            >
-              <Link to="/pages/custom-order">{t('cta.button')}</Link>
-            </Button>
-          </motion.div>
-        </div>
-      </section>
     </Layout>
   );
 };
