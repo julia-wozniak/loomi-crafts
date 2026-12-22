@@ -1,0 +1,159 @@
+{
+  "model": "gemini-3-pro-image",
+  "style": "Product fidelity (most important): every Loomi product must look exactly like its reference photo – same silhouette, proportions, number and direction of ribs, swirls or bubbles, same natural honey-yellow beeswax colour and matte texture, same marble veining colours and pattern on gypsum pieces, same wick. Do not redesign, simplify, add or remove details on the products. Do not invent other candles or trays that look like Loomi products.\n\nPhotography style: a real editorial lifestyle photograph shot on a full-frame camera with a 50mm lens, natural soft daylight from a side window, gentle shadows, shallow depth of field, subtle film grain, true-to-life colours. Warm, calm, Scandinavian and handmade, not glossy or CGI.\n\nColour palette of the whole frame: warm off-white gypsum (#F1EEE9), bone white (#FAF8F4), soft mineral grey (#C8CAC4), honey gold (#C8901A) only as an accent, optional muted marble rose (#D8B7AE). Surfaces: pale limestone or travertine, bone linen, light oak, raw plaster walls. Props kept minimal: dried bunny-tail grass, pampas, gypsophila, stoneware. No blue, lilac or purple backgrounds, no cold white studio sweep.\n\nComposition: main subject centred with generous space on all sides, because the image will be cropped to several aspect ratios. Absolutely no text, letters, labels, logos, brand tags, price tags, books with titles or watermarks anywhere.",
+  "shots": [
+    {
+      "id": "home-hero",
+      "slot": "src/assets/home-hero-1200.webp + home-hero-720.webp (homepage hero)",
+      "aspect": "4:5",
+      "refs": ["modern-column-l", "noble-cylinder-l", "rozgwiazda-marmur"],
+      "ref_notes": [
+        "a tall ribbed beeswax pillar candle with a pointed, faceted top",
+        "a ribbed beeswax column candle with a twisted waist in the middle",
+        "a star-shaped gypsum tray with taupe and cream marble veining"
+      ],
+      "scene": "On a pale limestone window ledge, the two beeswax candles stand side by side, both lit with small calm flames. The marble star tray lies in front of them holding two thin gold rings. A bone linen cloth is softly draped under the tray, a small stoneware vase with dried bunny-tail grass behind. Morning window light from the left."
+    },
+    {
+      "id": "cat-candles",
+      "slot": "src/assets/hero-1.jpg (homepage category tile: candles)",
+      "aspect": "4:3",
+      "refs": ["local:src/assets/hero-1.jpg"],
+      "ref_notes": [
+        "three beeswax candles: a round bubble candle, a tall ribbed pillar with a pointed top and a slim wavy twisted candle"
+      ],
+      "scene": "The same three beeswax candles grouped on a light oak table over a bone linen runner, the wavy twisted candle lit. Raw plaster wall behind, a sprig of dried pampas on the side, warm afternoon side light."
+    },
+    {
+      "id": "cat-trays",
+      "slot": "src/assets/hero-2.jpg (homepage category tile: trays)",
+      "aspect": "4:3",
+      "refs": ["local:src/assets/hero-3.jpg", "rozgwiazda-marmur", "taca-owalna-white-marble"],
+      "ref_notes": [
+        "a round cream gypsum tray with a bubble-bead rim and grey-black marble veining",
+        "a star-shaped gypsum tray with taupe and cream marble veining",
+        "an oval gypsum tray with taupe and white marble veining"
+      ],
+      "scene": "The three gypsum trays arranged on a light oak dresser top covered partly with bone linen. They hold delicate gold rings, a pearl necklace and small hoop earrings. Soft daylight, a little dried gypsophila at the edge."
+    },
+    {
+      "id": "cat-figurines",
+      "slot": "homepage category tile: figurines (currently about-closing-mood.webp)",
+      "aspect": "4:3",
+      "refs": ["zajaczek-serce-minimal-white", "zajaczek-jajko-raw-grey"],
+      "ref_notes": [
+        "a matte white gypsum bunny figurine holding a heart, with a small dried-flower bouquet tucked behind its ear",
+        "a matte white gypsum bunny figurine holding an egg, with twine tied around the neck and a dried-flower sprig"
+      ],
+      "scene": "The two bunny figurines stand together on a pale travertine shelf against a warm plaster wall, a few quail eggs and a small bundle of dried gypsophila next to them. Soft spring daylight."
+    },
+    {
+      "id": "pairing",
+      "slot": "src/assets/home-pairing.webp (homepage pairing section, also CollectionsShowcase)",
+      "aspect": "4:5",
+      "refs": ["serce", "podstawka-serce"],
+      "ref_notes": [
+        "a heart-shaped beeswax candle with a scalloped edge (use one candle)",
+        "a heart-shaped gypsum tray with pink, magenta and cream marble swirls"
+      ],
+      "scene": "The heart candle stands lit in the middle of the pink marble heart tray, placed on bone linen on a light oak bedside table. A small clear glass bud vase with a sprig of dried pink bunny-tail grass behind. Soft late-afternoon window light."
+    },
+    {
+      "id": "step-pour",
+      "slot": "homepage story step 2 + About process image (currently about-hero-workshop.jpg)",
+      "aspect": "4:5",
+      "refs": ["local:src/assets/hero-1.jpg"],
+      "ref_notes": [
+        "finished beeswax candles (bubble, ribbed pointed pillar, wavy twist) to show standing next to the work"
+      ],
+      "scene": "Close-up of a woman's hands in a linen apron pouring molten golden beeswax from a small stainless steel pouring pitcher into a beige silicone candle mould on a light wooden workbench. The finished candles from the reference stand nearby, a block of raw beeswax and a spool of cotton wick on the table. No glass jars, no amber containers."
+    },
+    {
+      "id": "step-gypsum",
+      "slot": "homepage story step 3 (currently hero-3.jpg)",
+      "aspect": "4:5",
+      "refs": ["taca-owalna-white-marble"],
+      "ref_notes": [
+        "an oval gypsum tray with taupe and white marble veining"
+      ],
+      "scene": "A woman's hands gently lifting the freshly made oval marble tray out of a beige silicone mould on a light work table dusted with a little white gypsum powder. A mixing cup and a wooden stirring stick beside. Bright soft daylight, close-up."
+    },
+    {
+      "id": "step-glow",
+      "slot": "homepage story step 4 (currently about-gypsum-tray.jpg)",
+      "aspect": "4:5",
+      "refs": ["noble-cylinder-l", "rozgwiazda"],
+      "ref_notes": [
+        "a ribbed beeswax column candle with a twisted waist in the middle",
+        "a white gypsum star tray with a starfish texture"
+      ],
+      "scene": "Early evening at home: the beeswax column candle burns with a warm flame on a travertine side table, the white star tray beside it holds a gold necklace. Warm candle glow mixed with fading daylight, cosy and calm, linen armchair softly out of focus."
+    },
+    {
+      "id": "about-hero",
+      "slot": "src/assets/about-hero-workshop.jpg (About page full-width hero, text over the lower left)",
+      "aspect": "16:9",
+      "refs": ["local:src/assets/hero-1.jpg", "taca-owalna-white-marble", "podstawka-serce"],
+      "ref_notes": [
+        "three finished beeswax candles (bubble, ribbed pointed pillar, wavy twist)",
+        "an oval gypsum tray with taupe and white marble veining",
+        "a heart-shaped gypsum tray with pink, magenta and cream marble swirls"
+      ],
+      "scene": "Wide view of a small bright handmade studio workbench in light oak: the finished candles and trays from the references arranged on the right half, with beige silicone moulds, blocks of raw beeswax, a spool of cotton wick and kraft paper. The left and lower part of the frame is calmer and less busy (a headline will sit there). Daylight from a large window."
+    },
+    {
+      "id": "about-pantry",
+      "slot": "src/assets/about-bread.webp (About: craft from home – mum's bread, pantry of preserves)",
+      "aspect": "4:5",
+      "refs": ["honey-cube"],
+      "ref_notes": [
+        "a cube-shaped beeswax candle with a honeycomb pattern (show the candle only, not the tray under it)"
+      ],
+      "scene": "A rustic home pantry shelf: a freshly baked sourdough loaf on a linen cloth, glass jars of homemade preserves with plain fabric covers tied with twine (no labels), a small bowl of honey with a wooden dipper, and the honeycomb cube candle lit beside them. Warm soft window light."
+    },
+    {
+      "id": "about-tray-1",
+      "slot": "src/assets/about-gypsum-tray.jpg (About product grid 1)",
+      "aspect": "3:4",
+      "refs": ["rozgwiazda"],
+      "ref_notes": [
+        "a white gypsum star tray with a starfish texture"
+      ],
+      "scene": "The white star tray on a pale travertine bathroom shelf holding rings and small gold earrings, an unlabelled clear glass bottle and a sprig of dried grass nearby. Soft diffuse daylight."
+    },
+    {
+      "id": "about-tray-2",
+      "slot": "src/assets/about-jewelry-tray.webp (About product grid 2)",
+      "aspect": "3:4",
+      "refs": ["podstawka-serce"],
+      "ref_notes": [
+        "a heart-shaped gypsum tray with pink, magenta and cream marble swirls"
+      ],
+      "scene": "The pink marble heart tray on a bone linen-covered bedside table with a fine gold chain necklace and a ring resting in it, a stoneware cup partly visible at the edge. Gentle morning light."
+    },
+    {
+      "id": "about-tray-3",
+      "slot": "src/assets/about-cloud-tray.jpg (About product grid 3)",
+      "aspect": "3:4",
+      "refs": ["taca-owalna-white-marble", "honey-cube"],
+      "ref_notes": [
+        "an oval gypsum tray with taupe and white marble veining",
+        "a cube-shaped beeswax candle with a honeycomb pattern (candle only)"
+      ],
+      "scene": "The oval marble tray on a light oak console table, holding the honeycomb cube candle lit and a small sprig of dried gypsophila. Warm plaster wall behind, soft side light."
+    },
+    {
+      "id": "about-closing",
+      "slot": "src/assets/about-closing-mood.webp (About closing image)",
+      "aspect": "4:5",
+      "refs": ["zajaczek-serce-minimal-white", "rozgwiazda-marmur", "velvet-bubbles", "podstawka-serce"],
+      "ref_notes": [
+        "a matte white gypsum bunny figurine holding a heart",
+        "a star-shaped gypsum tray with taupe and cream marble veining",
+        "a round beeswax candle covered in small bubbles",
+        "a heart-shaped gypsum tray with pink, magenta and cream marble swirls"
+      ],
+      "scene": "A calm still life seen from a gentle 45 degree angle on a warm off-white gypsum surface with a fold of bone linen: the bunny figurine standing upright at the back, the bubble candle lit beside it, the two trays in front holding a few gold rings, scattered dried gypsophila."
+    }
+  ]
+}

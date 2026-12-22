@@ -5,14 +5,15 @@ import { Layout } from '@/components/layout/Layout';
 import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
-import heroImg from '@/assets/about-hero-workshop.jpg';
-import breadImg from '@/assets/about-bread.webp';
+import heroImg from '@/assets/scene-about-hero.webp';
+import processImg from '@/assets/scene-step-pour.webp';
+import pantryImg from '@/assets/scene-about-pantry.webp';
 import apiaryImg from '@/assets/about-apiary.jpg';
 import beeswaxRollingImg from '@/assets/about-beeswax-rolling.webp';
-import gypsumTrayImg from '@/assets/about-gypsum-tray.jpg';
-import jewelryTrayImg from '@/assets/about-jewelry-tray.webp';
-import cloudTrayImg from '@/assets/about-cloud-tray.jpg';
-import closingMoodImg from '@/assets/about-closing-mood.webp';
+import gypsumTrayImg from '@/assets/scene-about-tray-1.webp';
+import jewelryTrayImg from '@/assets/scene-about-tray-2.webp';
+import cloudTrayImg from '@/assets/scene-about-tray-3.webp';
+import closingMoodImg from '@/assets/scene-about-closing.webp';
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -64,8 +65,8 @@ const About = () => {
             <motion.div {...fadeUp} transition={{ duration: 0.6, delay: 0.15 }}>
               <div className="grid grid-cols-2 gap-4">
                 <img
-                  src={breadImg}
-                  alt="Chleb na zakwasie – rzemiosło domowe"
+                  src={pantryImg}
+                  alt="Domowa spiżarnia – chleb na zakwasie, przetwory i świeca z wosku pszczelego"
                   className="rounded-sm shadow-card w-full aspect-[4/5] object-cover"
                 />
                 <img
@@ -126,8 +127,8 @@ const About = () => {
             </motion.div>
             <motion.div {...fadeUp} transition={{ duration: 0.6, delay: 0.15 }}>
               <img
-                src={heroImg}
-                alt="Proces tworzenia – wylewanie wosku"
+                src={processImg}
+                alt="Proces tworzenia – wylewanie wosku pszczelego do formy"
                 className="rounded-sm shadow-card w-full aspect-[4/3] object-cover"
               />
             </motion.div>
@@ -142,17 +143,17 @@ const About = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <img
                 src={gypsumTrayImg}
-                alt="Taca z gipsu polimerowego – Loomi Crafts"
+                alt="Taca w kształcie rozgwiazdy z gipsu polimerowego z pierścionkami"
                 className="rounded-sm shadow-card w-full aspect-[3/4] object-cover"
               />
               <img
                 src={jewelryTrayImg}
-                alt="Podstawka pod biżuterię – gips polimerowy"
+                alt="Marmurkowa podstawka w kształcie serca z biżuterią"
                 className="rounded-sm shadow-card w-full aspect-[3/4] object-cover"
               />
               <img
                 src={cloudTrayImg}
-                alt="Dekoracyjna tacka chmurka – ręcznie wykonana"
+                alt="Owalna marmurkowa taca ze świecą w kształcie plastra miodu"
                 className="rounded-sm shadow-card w-full aspect-[3/4] object-cover"
               />
             </div>
@@ -178,7 +179,7 @@ const About = () => {
             <motion.div {...fadeUp} transition={{ duration: 0.6, delay: 0.15 }}>
               <img
                 src={closingMoodImg}
-                alt="Klimatyczne wnętrze ze świecą – Loomi Crafts"
+                alt="Zajączek z gipsu, świeca z wosku pszczelego i marmurkowe tacki Loomi Crafts"
                 className="rounded-sm shadow-card w-full aspect-[4/5] object-cover max-h-[480px]"
               />
             </motion.div>
