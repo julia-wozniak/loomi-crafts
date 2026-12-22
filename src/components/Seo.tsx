@@ -17,7 +17,7 @@ function removeStaticDuplicates() {
   });
 }
 
-export const SITE_URL = "https://shop.loomicrafts.com";
+export const SITE_URL = "https://loomicrafts.com";
 
 interface SeoProps {
   title: string;

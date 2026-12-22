@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://shop.loomicrafts.com/sitemap.xml
+Sitemap: https://loomicrafts.com/sitemap.xml

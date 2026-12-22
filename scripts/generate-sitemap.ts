@@ -3,7 +3,7 @@
 import { writeFileSync } from "fs";
 import { resolve } from "path";
 
-const BASE_URL = "https://shop.loomicrafts.com";
+const BASE_URL = "https://loomicrafts.com";
 
 interface SitemapEntry {
   path: string;
