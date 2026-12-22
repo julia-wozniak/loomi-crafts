@@ -11,7 +11,7 @@ import {
   parseFilter,
   type FilterId,
 } from "@/lib/catalog/families";
-import pairingImg from "@/assets/home-pairing.webp";
+import pairingImg from "@/assets/scene-pairing.webp";
 
 type SortId = "featured" | "price-asc" | "price-desc";
 

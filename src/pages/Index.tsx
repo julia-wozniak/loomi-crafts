@@ -21,16 +21,16 @@ import {
   type SubcategoryId,
 } from "@/lib/catalog/families";
 
-import hero720 from "@/assets/home-hero-720.webp";
-import hero1200 from "@/assets/home-hero-1200.webp";
-import pairingImg from "@/assets/home-pairing.webp";
-import candlesImg from "@/assets/hero-1.jpg";
-import traysImg from "@/assets/hero-2.jpg";
-import figurinesImg from "@/assets/about-closing-mood.webp";
+import hero720 from "@/assets/scene-home-hero-720.webp";
+import hero1200 from "@/assets/scene-home-hero-1200.webp";
+import pairingImg from "@/assets/scene-pairing.webp";
+import candlesImg from "@/assets/scene-cat-candles.webp";
+import traysImg from "@/assets/scene-cat-trays.webp";
+import figurinesImg from "@/assets/scene-cat-figurines.webp";
 import apiaryImg from "@/assets/about-apiary.jpg";
-import pourImg from "@/assets/about-hero-workshop.jpg";
-import gypsumImg from "@/assets/hero-3.jpg";
-import glowImg from "@/assets/about-gypsum-tray.jpg";
+import pourImg from "@/assets/scene-step-pour.webp";
+import gypsumImg from "@/assets/scene-step-gypsum.webp";
+import glowImg from "@/assets/scene-step-glow.webp";
 import handsImg from "@/assets/about-beeswax-rolling.webp";
 
 const CATEGORY_IMAGES: Record<SubcategoryId, string> = {
@@ -147,7 +147,7 @@ const Index = () => {
             src={hero1200}
             srcSet={`${hero720} 720w, ${hero1200} 1200w`}
             sizes="(min-width: 1024px) 55vw, 100vw"
-            alt="Zapalone skręcane świece z wosku pszczelego Loomi Crafts na drewnianym stole"
+            alt="Zapalone świece z wosku pszczelego Loomi Crafts i marmurkowa taca w kształcie gwiazdy na parapecie"
             className="absolute inset-0 h-full w-full object-cover object-[50%_60%]"
             fetchPriority="high"
             width={1200}
@@ -196,7 +196,7 @@ const Index = () => {
         <section className="bg-card">
           <div className="grid lg:grid-cols-2">
             <div className="relative aspect-[4/3] bg-mineral lg:aspect-auto lg:min-h-[38rem]">
-              <img src={pairingImg} alt="Świeca na gipsowej podstawce w kształcie serca" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+              <img src={pairingImg} alt="Świeca w kształcie serca na marmurkowej podstawce z gipsu" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
             </div>
             <div className="flex flex-col justify-center px-5 py-14 sm:px-8 lg:px-16 lg:py-20">
               <p className="eyebrow">Najpiękniej razem</p>
