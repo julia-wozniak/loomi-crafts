@@ -14,6 +14,8 @@ export interface CatalogProduct {
   wick: string | null;
   burn_time: string | null;
   image_url: string | null;
+  /** Extra photos, once the optional `images` column exists (see supabase/migrations/…_product_images.sql). */
+  images?: string[] | null;
   description_html: string | null;
   seo_title: string | null;
   seo_description: string | null;
@@ -65,9 +67,30 @@ export function plainDescription(html: string | null, max = 160): string {
     .replace(/&nbsp;/g, " ")
     .replace(/\s+/g, " ")
     .trim();
-  return text.length > max ? `${text.slice(0, max).trimEnd()}…` : text;
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  // Prefer ending on a full sentence; otherwise break on a word, never mid-word.
+  const sentenceEnd = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "));
+  if (sentenceEnd > max * 0.5) return cut.slice(0, sentenceEnd + 1);
+  const space = cut.lastIndexOf(" ");
+  return `${(space > 0 ? cut.slice(0, space) : cut).replace(/[\s,;:–-]+$/, "")}…`;
+}
+
+/** Shows dimensions in one Polish style: "14,9 × 15,8 cm" whether stored as "14.9 x 15.8 cm" or "14,9 cm x 15,8 cm". */
+export function formatDimensions(raw: string | null): string | null {
+  if (!raw) return null;
+  let s = raw.trim().replace(/(\d)\.(\d)/g, "$1,$2").replace(/\s*[xX×]\s*/g, " × ");
+  const onlyCm = /\bcm\b/i.test(s) && !/\b(mm|m|g|kg|ml)\b/i.test(s);
+  if (onlyCm) s = `${s.replace(/\s*cm\b/gi, "").trim()} cm`;
+  return s;
 }
 
 export function formatPrice(price: number): string {
   return `${price.toFixed(2).replace(".", ",")} zł`;
+}
+
+/** Main photo first, then any extra photos, without duplicates. */
+export function productImages(product: CatalogProduct): string[] {
+  const list = [product.image_url, ...(product.images ?? [])].filter((u): u is string => Boolean(u));
+  return Array.from(new Set(list));
 }

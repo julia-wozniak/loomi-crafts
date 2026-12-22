@@ -13,9 +13,9 @@ interface SitemapEntry {
 
 const entries: SitemapEntry[] = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
-  { path: "/pages/products", changefreq: "weekly", priority: "0.9" },
-  { path: "/pages/products?category=decor", changefreq: "weekly", priority: "0.9" },
-  { path: "/pages/products?category=candles", changefreq: "weekly", priority: "0.9" },
+  { path: "/pages/collections?c=candles", changefreq: "weekly", priority: "0.9" },
+  { path: "/pages/collections?c=trays", changefreq: "weekly", priority: "0.9" },
+  { path: "/pages/collections?c=figurines", changefreq: "weekly", priority: "0.8" },
 
   { path: "/pages/why-beeswax", changefreq: "monthly", priority: "0.8" },
   { path: "/pages/collections", changefreq: "weekly", priority: "0.9" },

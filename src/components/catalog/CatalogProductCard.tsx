@@ -1,111 +1,126 @@
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
-import { Loader2, ShoppingCart, Flame } from "lucide-react";
+import { Loader2, Plus, ArrowRight } from "lucide-react";
 import { getOptimizedImageUrl } from "@/lib/images";
-import { formatPrice, plainDescription, type CatalogProduct } from "@/lib/catalog/types";
+import { formatDimensions, formatPrice, productImages, type CatalogProduct } from "@/lib/catalog/types";
+import type { ProductGroup } from "@/lib/catalog/families";
 import { useCatalogAddToCart } from "@/hooks/useCatalogAddToCart";
 
 interface CatalogProductCardProps {
   product: CatalogProduct;
+  /** When the product stands for a family of sizes or colours, the card shows its options. */
+  group?: ProductGroup;
+  /** Kept for older call sites; the card no longer shows a description. */
   compact?: boolean;
+  /** Load the photo eagerly (first row of a grid). */
+  priority?: boolean;
 }
 
-/** Card chip: burn time for candles only. Weight and dimensions live on the product page. */
-function keySpec(product: CatalogProduct): { icon: typeof Flame; label: string } | null {
-  return product.type === "Świece" && product.burn_time ? { icon: Flame, label: product.burn_time } : null;
+function materialLabel(product: CatalogProduct) {
+  return product.type === "Świece" ? "Wosk pszczeli" : "Gips polimerowy";
 }
 
-export const CatalogProductCard = ({ product, compact = false }: CatalogProductCardProps) => {
+export const CatalogProductCard = ({ product, group, priority = false }: CatalogProductCardProps) => {
   const { add, pendingHandle } = useCatalogAddToCart();
-  const reduceMotion = useReducedMotion();
   const isPending = pendingHandle === product.handle;
   const href = `/pages/collections/${product.handle}`;
-  const spec = keySpec(product);
+  const [main, second] = productImages(product);
+  const isFamily = Boolean(group && group.kind !== "single" && group.options.length > 1);
+  const name = isFamily ? group!.name : product.title_pl;
+  const price =
+    isFamily && group!.minPrice !== group!.maxPrice ? `od ${formatPrice(group!.minPrice)}` : formatPrice(product.price_pln);
 
   return (
-    <motion.article
-      initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative flex flex-col"
-    >
-      <Link
-        to={href}
-        className="relative block overflow-hidden rounded-xl bg-cream-dark shadow-soft transition-[box-shadow,transform] duration-500 ease-spring group-hover:-translate-y-1 group-hover:shadow-card"
-        tabIndex={-1}
-        aria-hidden
-      >
-        <div className="aspect-[4/5] overflow-hidden">
-          {product.image_url ? (
-            <img
-              src={getOptimizedImageUrl(product.image_url, 700)}
-              alt=""
-              className="h-full w-full object-cover transition-transform duration-700 ease-spring group-hover:scale-[1.05]"
-              loading="lazy"
-              decoding="async"
-            />
+    <article className="group relative flex flex-col">
+      <div className="relative overflow-hidden rounded-[3px] bg-mineral/60">
+        <div className="aspect-[4/5]">
+          {main ? (
+            <>
+              <img
+                src={getOptimizedImageUrl(main, 700)}
+                alt=""
+                className="h-full w-full object-cover transition-transform duration-700 ease-spring group-hover:scale-[1.03]"
+                loading={priority ? "eager" : "lazy"}
+                decoding="async"
+              />
+              {second && (
+                <img
+                  src={getOptimizedImageUrl(second, 700)}
+                  alt=""
+                  className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
+            </>
           ) : (
             <div className="flex h-full w-full items-center justify-center p-4 text-center text-sm text-muted-foreground">
               Zdjęcie w przygotowaniu
             </div>
           )}
         </div>
-        {/* Warm overlay that deepens on hover */}
-        <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
-        {spec && (
-          <span className="absolute left-2 top-2 inline-flex max-w-[calc(100%-1rem)] items-center gap-1 truncate rounded-full bg-background/90 px-2.5 py-1 text-[0.68rem] font-medium text-foreground shadow-soft backdrop-blur-sm sm:left-3 sm:top-3 sm:text-xs">
-            <spec.icon className="h-3 w-3 shrink-0 text-gold" aria-hidden />
-            <span className="truncate">{spec.label}</span>
-          </span>
-        )}
-      </Link>
+        {/* Quick add sits on the photo, bottom right: big enough for a thumb, out of the text's way. */}
+        <div className="absolute bottom-2 right-2 z-10 sm:bottom-3 sm:right-3">
+          {isFamily ? (
+            <Link
+              to={href}
+              tabIndex={-1}
+              aria-hidden
+              className="inline-flex h-11 items-center gap-1 rounded-full bg-card/95 px-4 text-sm font-medium text-foreground shadow-soft backdrop-blur-sm transition-colors hover:bg-card"
+            >
+              Wybierz <ArrowRight className="h-4 w-4" />
+            </Link>
+          ) : (
+            <button
+              type="button"
+              onClick={() => add(product)}
+              disabled={isPending}
+              aria-label={`Dodaj do koszyka – ${product.title_pl}`}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-honey text-foreground shadow-soft transition-[transform,filter] duration-300 ease-spring hover:brightness-95 active:scale-95 disabled:opacity-60"
+            >
+              {isPending ? <Loader2 className="h-5 w-5 animate-spin" /> : <Plus className="h-5 w-5" />}
+            </button>
+          )}
+        </div>
+      </div>
 
-      <div className="mt-3 flex flex-1 flex-col sm:mt-4">
-        <span className="text-[0.65rem] font-medium uppercase tracking-[0.16em] text-gold sm:text-[0.7rem]">
-          {product.type === "Świece" ? "Wosk pszczeli" : "Gips polimerowy"}
-        </span>
-
-        <h3 className="mt-1.5 font-serif text-base font-medium leading-snug sm:text-lg">
-          {/* The title link covers the whole card, so the image is clickable too. */}
+      <div className="mt-3 flex flex-1 flex-col">
+        <h3 className="font-serif text-lg leading-snug sm:text-xl">
+          {/* The title link covers the whole card, so the photo is clickable too. */}
           <Link
             to={href}
             className="rounded-sm transition-colors hover:text-gold after:absolute after:inset-0 after:content-['']"
           >
-            {product.title_pl}
+            {name}
           </Link>
         </h3>
+        <p className="mt-0.5 text-sm text-muted-foreground">
+          {materialLabel(product)}
+          {product.dimensions && !(isFamily && group!.kind === "size") ? ` · ${formatDimensions(product.dimensions)}` : ""}
+        </p>
 
-        {!compact && (
-          <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
-            {plainDescription(product.description_html, 110)}
-          </p>
-        )}
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+          <span className="whitespace-nowrap text-base font-medium">{price}</span>
 
-        <div className="mt-auto flex items-center justify-between gap-2 pt-3">
-          <span className="whitespace-nowrap font-serif text-base text-gold sm:text-lg">
-            {formatPrice(product.price_pln)}
-          </span>
-
-          <button
-            type="button"
-            onClick={() => add(product)}
-            disabled={isPending}
-            aria-label={`Dodaj do koszyka – ${product.title_pl}`}
-            className="relative z-10 inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full border-2 border-gold px-0 text-sm font-medium text-gold transition-[transform,background-color,color] duration-300 ease-spring hover:bg-gold hover:text-background active:scale-95 disabled:opacity-60 sm:rounded-xl sm:px-4"
-          >
-            {isPending ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <>
-                <ShoppingCart className="h-4 w-4" aria-hidden />
-                <span className="hidden sm:inline">Do koszyka</span>
-              </>
-            )}
-          </button>
+          {isFamily && group!.kind === "colour" && (
+            <span className="flex items-center gap-1" aria-label={`${group!.options.length} kolory`}>
+              {group!.options.slice(0, 4).map((o) => (
+                <img
+                  key={o.product.handle}
+                  src={getOptimizedImageUrl(o.product.image_url!, 80)}
+                  alt=""
+                  title={o.label}
+                  className="h-5 w-5 rounded-full border border-border object-cover"
+                  loading="lazy"
+                />
+              ))}
+            </span>
+          )}
+          {isFamily && group!.kind === "size" && (
+            <span className="text-sm text-muted-foreground">{group!.options.map((o) => o.label).join(" · ")}</span>
+          )}
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 };
