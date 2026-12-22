@@ -5,8 +5,8 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from '@/components/ui/carousel';
 
 import poster1 from '@/assets/tiktok-1.webp';
-import poster2 from '@/assets/tiktok-2.webp';
-import poster3 from '@/assets/tiktok-3.webp';
+import poster2 from '@/assets/scene-tiktok-heart.webp';
+import poster3 from '@/assets/scene-tiktok-gypsum.webp';
 
 const TIKTOK_VIDEOS = [
   { url: 'https://www.tiktok.com/@loomicraftspl/video/7625237720943709473', poster: poster1 },
