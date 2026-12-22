@@ -198,7 +198,7 @@ const translations: Record<Language, Record<string, string>> = {
     'faq.q7': 'Czy oferujesz opcję prezentu?',
     'faq.a7': 'Tak! Mogę przygotować produkt w eleganckiej karcie prezentowej z dedykacją. Napisz w komentarzu do zamówienia, że to prezent.',
     'faq.q8': 'Jaki jest koszt dostawy?',
-    'faq.a8': 'Dostawa kurierem kosztuje 15 zł, do Paczkomatu 12 zł. Przy zamówieniach od 200 zł dostawa jest darmowa. Realizuję wysyłki na terenie całej Polski.',
+    'faq.a8': 'Dostawa kurierem kosztuje 15 zł, do Paczkomatu 12 zł. Przy zamówieniach od 300 zł dostawa jest darmowa. Realizuję wysyłki na terenie całej Polski.',
     
     // Contact
     'contact.subtitle': 'Kontakt',
@@ -397,8 +397,8 @@ const translations: Record<Language, Record<string, string>> = {
     'delivery.methods.title': 'Metody i koszty dostawy',
     'delivery.methods.p1': 'Zamówione produkty dostarczane są bezpośrednio pod wskazany adres lub do punktu odbioru.',
     'delivery.methods.costs': 'Koszty dostawy',
-    'delivery.methods.cost1': 'Zamówienia poniżej **200 zł** – Paczkomat **12 zł**, kurier **15 zł**, odbiór osobisty bezpłatnie',
-    'delivery.methods.cost2': 'Zamówienia od **200 zł** – **darmowa dostawa**',
+    'delivery.methods.cost1': 'Zamówienia poniżej **300 zł** – Paczkomat **12 zł**, kurier **15 zł**, odbiór osobisty bezpłatnie',
+    'delivery.methods.cost2': 'Zamówienia od **300 zł** – **darmowa dostawa**',
     'delivery.area.title': 'Obszar dostawy',
     'delivery.area.p1': 'Przesyłki wysyłamy na terenie całej Polski. Dostawy realizowane są wyłącznie w dni robocze (od poniedziałku do piątku, z wyłączeniem dni ustawowo wolnych od pracy).',
     'delivery.payment.title': 'Metody płatności',
@@ -799,7 +799,7 @@ const translations: Record<Language, Record<string, string>> = {
     'faq.q7': 'Do you offer a gift option?',
     'faq.a7': 'Yes! I can prepare the product in an elegant gift card with a dedication. Write in the order comment that it\'s a gift.',
     'faq.q8': 'What is the shipping cost?',
-    'faq.a8': 'Courier delivery costs 15 PLN, parcel locker 12 PLN. For orders from 200 PLN, delivery is free. I ship throughout Poland.',
+    'faq.a8': 'Courier delivery costs 15 PLN, parcel locker 12 PLN. For orders from 300 PLN, delivery is free. I ship throughout Poland.',
     
     // Contact
     'contact.subtitle': 'Contact',
@@ -995,8 +995,8 @@ const translations: Record<Language, Record<string, string>> = {
     'delivery.methods.title': 'Shipping methods & costs',
     'delivery.methods.p1': 'Orders are delivered directly to the specified address or pick-up point.',
     'delivery.methods.costs': 'Shipping costs',
-    'delivery.methods.cost1': 'Orders under **200 PLN** – parcel locker **12 PLN**, courier **15 PLN**, personal pickup free',
-    'delivery.methods.cost2': 'Orders from **200 PLN** – **free shipping**',
+    'delivery.methods.cost1': 'Orders under **300 PLN** – parcel locker **12 PLN**, courier **15 PLN**, personal pickup free',
+    'delivery.methods.cost2': 'Orders from **300 PLN** – **free shipping**',
     'delivery.area.title': 'Delivery area',
     'delivery.area.p1': 'We ship throughout Poland. Deliveries are made on business days only (Monday–Friday, excluding public holidays).',
     'delivery.payment.title': 'Payment methods',
@@ -1397,7 +1397,7 @@ const translations: Record<Language, Record<string, string>> = {
     'faq.q7': '¿Ofreces opción de regalo?',
     'faq.a7': '¡Sí! Puedo preparar el producto en una elegante tarjeta de regalo con dedicatoria. Escribe en el comentario del pedido que es un regalo.',
     'faq.q8': '¿Cuál es el costo de envío?',
-    'faq.a8': 'El envío por mensajería cuesta 15 PLN, a taquilla 12 PLN. Para pedidos desde 200 PLN, el envío es gratis. Envío a toda Polonia.',
+    'faq.a8': 'El envío por mensajería cuesta 15 PLN, a taquilla 12 PLN. Para pedidos desde 300 PLN, el envío es gratis. Envío a toda Polonia.',
     
     // Contact
     'contact.subtitle': 'Contacto',
@@ -1596,8 +1596,8 @@ const translations: Record<Language, Record<string, string>> = {
     'delivery.methods.title': 'Métodos y costos de envío',
     'delivery.methods.p1': 'Los pedidos se entregan directamente en la dirección indicada o en un punto de recogida.',
     'delivery.methods.costs': 'Costos de envío',
-    'delivery.methods.cost1': 'Pedidos menores a **200 PLN** – taquilla **12 PLN**, mensajería **15 PLN**, recogida personal gratis',
-    'delivery.methods.cost2': 'Pedidos desde **200 PLN** – **envío gratis**',
+    'delivery.methods.cost1': 'Pedidos menores a **300 PLN** – taquilla **12 PLN**, mensajería **15 PLN**, recogida personal gratis',
+    'delivery.methods.cost2': 'Pedidos desde **300 PLN** – **envío gratis**',
     'delivery.area.title': 'Área de entrega',
     'delivery.area.p1': 'Realizamos envíos a toda Polonia. Las entregas se realizan en días hábiles (lunes a viernes, excluyendo festivos).',
     'delivery.payment.title': 'Métodos de pago',
