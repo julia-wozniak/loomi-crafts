@@ -1,0 +1,13 @@
+project_id = "qoolyafpxavjdlkquzox"
+
+[functions.send-contact-email]
+verify_jwt = false
+
+[functions.create-order]
+verify_jwt = false
+
+[functions.create-checkout]
+verify_jwt = false
+
+[functions.payments-webhook]
+verify_jwt = false

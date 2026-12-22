@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Formularz zwrotu – Loomi Crafts</title>
+<style>
+  @page { size: A4; margin: 2cm; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #2d2a26; line-height: 1.6; padding: 40px; max-width: 800px; margin: 0 auto; }
+  h1 { font-size: 22px; text-align: center; margin-bottom: 6px; letter-spacing: 2px; color: #96695e; }
+  .subtitle { text-align: center; font-size: 12px; color: #888; margin-bottom: 30px; letter-spacing: 1px; }
+  .section-title { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; border-bottom: 2px solid #96695e; padding-bottom: 6px; margin: 28px 0 16px; color: #96695e; }
+  .field { margin-bottom: 14px; display: flex; align-items: baseline; gap: 8px; }
+  .field label { font-size: 13px; font-weight: 500; min-width: 180px; flex-shrink: 0; }
+  .field .line { flex: 1; border-bottom: 1px solid #ccc; min-height: 20px; }
+  .field-full { margin-bottom: 14px; }
+  .field-full label { font-size: 13px; font-weight: 500; display: block; margin-bottom: 6px; }
+  .field-full .line { border-bottom: 1px solid #ccc; min-height: 20px; width: 100%; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  th, td { border: 1px solid #ccc; padding: 8px 10px; font-size: 12px; text-align: left; }
+  th { background: #f5f0ec; font-weight: 600; color: #96695e; }
+  td { min-height: 28px; }
+  .note { font-size: 11px; color: #888; margin-top: 20px; line-height: 1.5; }
+  .signature { margin-top: 50px; display: flex; justify-content: space-between; }
+  .signature div { text-align: center; }
+  .signature .line { width: 200px; border-bottom: 1px solid #ccc; margin-bottom: 6px; height: 40px; }
+  .signature label { font-size: 11px; color: #888; }
+  .address { font-size: 12px; text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee; color: #888; }
+  @media print {
+    body { padding: 0; }
+    .no-print { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<h1>FORMULARZ ZWROTU</h1>
+<p class="subtitle">loomicrafts.com</p>
+
+<div class="section-title">Dane kupującego</div>
+<div class="field"><label>Imię i nazwisko:</label><div class="line"></div></div>
+<div class="field"><label>Adres e-mail:</label><div class="line"></div></div>
+<div class="field"><label>Numer telefonu:</label><div class="line"></div></div>
+<div class="field"><label>Adres do korespondencji:</label><div class="line"></div></div>
+
+<div class="section-title">Dane zamówienia</div>
+<div class="field"><label>Numer zamówienia:</label><div class="line"></div></div>
+<div class="field"><label>Data zakupu:</label><div class="line"></div></div>
+<div class="field"><label>Data odbioru przesyłki:</label><div class="line"></div></div>
+
+<div class="section-title">Zwracane produkty</div>
+<table>
+  <thead>
+    <tr>
+      <th style="width:40px">Lp.</th>
+      <th>Nazwa produktu</th>
+      <th style="width:60px">Ilość</th>
+      <th style="width:100px">Cena (PLN)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>1.</td><td></td><td></td><td></td></tr>
+    <tr><td>2.</td><td></td><td></td><td></td></tr>
+    <tr><td>3.</td><td></td><td></td><td></td></tr>
+    <tr><td>4.</td><td></td><td></td><td></td></tr>
+  </tbody>
+</table>
+
+<div class="section-title">Numer konta do zwrotu</div>
+<div class="field"><label>Numer rachunku bankowego:</label><div class="line"></div></div>
+<div class="field"><label>Właściciel rachunku:</label><div class="line"></div></div>
+
+<div class="note">
+  * Formularz należy wypełnić i dołączyć do przesyłki zwrotnej.<br>
+  * Zwrot towaru możliwy w ciągu 14 dni od daty odbioru przesyłki.<br>
+  * Zwracane produkty muszą być nieużywane i w oryginalnym opakowaniu.<br>
+  * Koszt przesyłki zwrotnej pokrywa kupujący.<br>
+  * Nie przyjmujemy zwrotów wysyłanych za pobraniem.
+</div>
+
+<div class="signature">
+  <div>
+    <div class="line"></div>
+    <label>Data</label>
+  </div>
+  <div>
+    <div class="line"></div>
+    <label>Podpis kupującego</label>
+  </div>
+</div>
+
+<div class="address">
+  Adres do zwrotów: ul. Królowej Jadwigi 50C/5, 61-872 Poznań<br>
+  Kontakt: hello@loomicrafts.com
+</div>
+
+</body>
+</html>

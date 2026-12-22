@@ -1,0 +1,1 @@
+GRANT INSERT, UPDATE, SELECT ON public.catalog_products TO sandbox_exec;

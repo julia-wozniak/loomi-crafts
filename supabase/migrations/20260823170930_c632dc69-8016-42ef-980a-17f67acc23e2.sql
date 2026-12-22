@@ -1,0 +1,1 @@
+REVOKE INSERT, UPDATE, SELECT ON public.catalog_products FROM sandbox_exec;

@@ -1,0 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+
+/* Luxury Handcraft Brand Design System */
+
+@layer base {
+  :root {
+    /* Core palette - warm, natural, luxurious */
+    --background: 40 33% 98%;
+    --foreground: 30 10% 15%;
+
+    --card: 40 25% 97%;
+    --card-foreground: 30 10% 15%;
+
+    --popover: 40 33% 98%;
+    --popover-foreground: 30 10% 15%;
+
+    /* Primary - warm gold/bronze */
+    --primary: 35 45% 35%;
+    --primary-foreground: 40 33% 98%;
+
+    /* Secondary - soft beige */
+    --secondary: 35 25% 92%;
+    --secondary-foreground: 30 10% 20%;
+
+    /* Muted - cream tones */
+    --muted: 40 20% 94%;
+    --muted-foreground: 30 10% 37%;
+
+    /* Accent - golden highlight */
+    --accent: 12 23% 43%;
+    --accent-foreground: 30 10% 10%;
+
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 35 20% 88%;
+    --input: 35 20% 88%;
+    --ring: 12 23% 48%;
+
+    --radius: 0.25rem;
+
+    /* Custom luxury tokens */
+    --gold: 12 23% 43%;
+    --gold-light: 12 18% 65%;
+    --cream: 40 33% 96%;
+    --cream-dark: 35 25% 90%;
+    --graphite: 30 10% 25%;
+    --graphite-light: 30 8% 40%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(180deg, hsl(40 33% 98%) 0%, hsl(35 25% 94%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(12 23% 48%) 0%, hsl(12 20% 40%) 100%);
+    --gradient-soft: linear-gradient(180deg, hsl(40 25% 97%) 0%, hsl(40 33% 98%) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(30 10% 15% / 0.08);
+    --shadow-card: 0 8px 30px -8px hsl(30 10% 15% / 0.1);
+    --shadow-elevated: 0 20px 50px -15px hsl(30 10% 15% / 0.15);
+
+    /* Typography */
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Inter', system-ui, sans-serif;
+
+    /* Spacing */
+    --section-padding: 6rem;
+
+    --sidebar-background: 40 25% 97%;
+    --sidebar-foreground: 30 10% 25%;
+    --sidebar-primary: 35 45% 35%;
+    --sidebar-primary-foreground: 40 33% 98%;
+    --sidebar-accent: 35 25% 92%;
+    --sidebar-accent-foreground: 30 10% 20%;
+    --sidebar-border: 35 20% 88%;
+    --sidebar-ring: 35 45% 35%;
+  }
+
+  .dark {
+    --background: 30 15% 8%;
+    --foreground: 40 20% 92%;
+
+    --card: 30 12% 12%;
+    --card-foreground: 40 20% 92%;
+
+    --popover: 30 12% 10%;
+    --popover-foreground: 40 20% 92%;
+
+    --primary: 12 20% 52%;
+    --primary-foreground: 30 15% 8%;
+
+    --secondary: 30 10% 18%;
+    --secondary-foreground: 40 20% 88%;
+
+    --muted: 30 10% 15%;
+    --muted-foreground: 35 15% 55%;
+
+    --accent: 12 20% 42%;
+    --accent-foreground: 30 15% 8%;
+
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 10% 20%;
+    --input: 30 10% 20%;
+    --ring: 12 20% 52%;
+
+    --gold: 12 20% 52%;
+    --gold-light: 12 15% 38%;
+    --cream: 30 12% 12%;
+    --cream-dark: 30 10% 18%;
+    --graphite: 40 15% 80%;
+    --graphite-light: 35 12% 60%;
+
+    --gradient-hero: linear-gradient(180deg, hsl(30 15% 8%) 0%, hsl(30 12% 12%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(12 20% 52%) 0%, hsl(12 18% 42%) 100%);
+    --gradient-soft: linear-gradient(180deg, hsl(30 12% 12%) 0%, hsl(30 15% 8%) 100%);
+
+    --shadow-soft: 0 4px 20px -4px hsl(0 0% 0% / 0.3);
+    --shadow-card: 0 8px 30px -8px hsl(0 0% 0% / 0.4);
+    --shadow-elevated: 0 20px 50px -15px hsl(0 0% 0% / 0.5);
+
+    --sidebar-background: 30 12% 10%;
+    --sidebar-foreground: 40 15% 80%;
+    --sidebar-primary: 12 20% 52%;
+    --sidebar-primary-foreground: 30 15% 8%;
+    --sidebar-accent: 30 10% 18%;
+    --sidebar-accent-foreground: 40 15% 85%;
+    --sidebar-border: 30 10% 20%;
+    --sidebar-ring: 12 20% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    @apply tracking-tight;
+  }
+
+  /* Selection styling */
+  ::selection {
+    background-color: hsl(var(--accent) / 0.3);
+  }
+}
+
+@layer components {
+  .luxury-container {
+    @apply max-w-7xl mx-auto px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-12 lg:py-16;
+  }
+
+  .heading-display {
+    font-family: var(--font-serif);
+    @apply text-4xl md:text-5xl lg:text-6xl font-medium leading-tight;
+  }
+
+  .heading-section {
+    font-family: var(--font-serif);
+    @apply text-3xl md:text-4xl font-medium leading-tight;
+  }
+
+  .text-elegant {
+    @apply text-lg md:text-xl leading-relaxed text-muted-foreground;
+  }
+
+  .gold-accent {
+    color: hsl(var(--gold));
+  }
+
+  .link-underline {
+    @apply relative inline-block;
+  }
+
+  .link-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-px bg-current transition-all duration-300;
+  }
+
+  .link-underline:hover::after {
+    @apply w-full;
+  }
+}
+
+/* Swiper – Product Gallery */
+.product-gallery-swiper {
+  --swiper-navigation-color: hsl(var(--foreground));
+  --swiper-navigation-size: 20px;
+  --swiper-pagination-color: hsl(var(--gold, 35 45% 35%));
+  --swiper-pagination-bullet-inactive-color: hsl(var(--muted-foreground));
+  --swiper-pagination-bullet-inactive-opacity: 0.35;
+}
+
+.product-gallery-swiper .swiper-button-prev,
+.product-gallery-swiper .swiper-button-next {
+  background: hsl(var(--background) / 0.85);
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .product-gallery-swiper .swiper-button-prev,
+  .product-gallery-swiper .swiper-button-next {
+    display: flex;
+  }
+}
+
+.product-gallery-swiper:hover .swiper-button-prev,
+.product-gallery-swiper:hover .swiper-button-next {
+  opacity: 1;
+}
+
+.product-gallery-swiper .swiper-pagination {
+  bottom: 12px !important;
+}
