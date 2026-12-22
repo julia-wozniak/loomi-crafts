@@ -11,7 +11,7 @@ export interface CartLine {
   quantity: number;
 }
 
-export const FREE_SHIPPING_THRESHOLD = 300;
+export const FREE_SHIPPING_THRESHOLD = 200;
 
 export const SHIPPING_METHODS = [
   { id: 'courier', labelPl: 'Kurier', price: 15 },

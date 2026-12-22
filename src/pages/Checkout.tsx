@@ -9,7 +9,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { supabase } from '@/integrations/supabase/client';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { useCartStore, SHIPPING_METHODS } from '@/stores/cartStore';
+import { useCartStore, SHIPPING_METHODS, FREE_SHIPPING_THRESHOLD } from '@/stores/cartStore';
+import { FreeShippingProgress } from '@/components/FreeShippingProgress';
 import { formatPrice } from '@/lib/catalog/types';
 import { toast } from 'sonner';
 
@@ -185,17 +186,32 @@ const Checkout = () => {
                     className="space-y-3"
                   >
                     {SHIPPING_METHODS.map((method) => (
-                      <div key={method.id} className="flex items-center gap-3">
+                      <Label
+                        key={method.id}
+                        htmlFor={`shipping-${method.id}`}
+                        className="flex min-h-14 cursor-pointer items-center gap-3 rounded-[4px] border border-border bg-card px-4 text-base font-normal has-[[data-state=checked]]:border-foreground"
+                      >
                         <RadioGroupItem value={method.id} id={`shipping-${method.id}`} />
-                        <Label htmlFor={`shipping-${method.id}`} className="flex-1 cursor-pointer">
-                          {method.labelPl}
-                        </Label>
-                        <span className="text-sm text-muted-foreground">
-                          {method.price === 0 ? t('cart.shipping.free') : formatPrice(method.price)}
+                        <span className="flex-1">{method.labelPl}</span>
+                        <span className="text-[0.95rem] text-muted-foreground">
+                          {method.price === 0 || getSubtotal() >= FREE_SHIPPING_THRESHOLD
+                            ? t('cart.shipping.free')
+                            : formatPrice(method.price)}
                         </span>
-                      </div>
+                      </Label>
                     ))}
                   </RadioGroup>
+                </fieldset>
+
+                <fieldset className="space-y-4">
+                  <legend className="font-serif text-xl font-medium mb-4">Płatność</legend>
+                  <div className="rounded-[4px] border border-border bg-card p-5">
+                    <p className="font-medium">BLIK na telefon lub tradycyjny przelew</p>
+                    <p className="mt-1 text-[0.95rem] text-muted-foreground">
+                      Zaraz po złożeniu zamówienia zobaczysz numer do BLIK i numer konta, z przyciskami do kopiowania. Zapisz je
+                      albo skopiuj. Wysyłam po zaksięgowaniu wpłaty.
+                    </p>
+                  </div>
                 </fieldset>
 
                 <div className="space-y-2">
@@ -204,7 +220,7 @@ const Checkout = () => {
                 </div>
               </div>
 
-              <aside className="h-fit rounded-sm bg-cream p-8 space-y-5">
+              <aside className="h-fit space-y-5 rounded-[4px] bg-card p-6 sm:p-8 lg:sticky lg:top-28">
                 <h2 className="font-serif text-xl font-medium">{t('cart.summary')}</h2>
                 <ul className="space-y-3 text-sm">
                   {items.map((item) => (
@@ -230,7 +246,18 @@ const Checkout = () => {
                     <span className="text-gold">{formatPrice(getTotalPrice())}</span>
                   </div>
                 </div>
-                <p className="text-xs leading-relaxed text-muted-foreground">{t('checkout.payment.note')}</p>
+                <FreeShippingProgress subtotal={getSubtotal()} />
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  Składając zamówienie, akceptujesz{' '}
+                  <Link to="/pages/terms" className="underline underline-offset-2 hover:text-foreground">
+                    regulamin
+                  </Link>{' '}
+                  i{' '}
+                  <Link to="/pages/privacy-policy" className="underline underline-offset-2 hover:text-foreground">
+                    politykę prywatności
+                  </Link>
+                  .
+                </p>
                 <Button type="submit" variant="luxury" size="lg" className="w-full" disabled={isSubmitting}>
                   {isSubmitting ? t('checkout.processing') : t('checkout.submit')}
                 </Button>
