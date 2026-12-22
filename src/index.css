@@ -2,138 +2,116 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
-
-/* Luxury Handcraft Brand Design System */
+/*
+ * Loomi Crafts – "wax and stone" design system.
+ * Fonts (Newsreader + Hanken Grotesk) are loaded by a <link> in index.html:
+ * an @import placed after the @tailwind lines is ignored by browsers.
+ *
+ * Palette
+ *   Gypsum  #F1EEE9  page ground
+ *   Bone    #FAF8F4  surfaces
+ *   Mineral #C8CAC4  photo grounds, dividers
+ *   Wick    #1D1A17  text, primary buttons, footer
+ *   Honey   #C8901A  the one accent, used as a fill (Wick text on top)
+ *   Honey ink #8A5F08  honey-coloured text and links on light grounds
+ */
 
 @layer base {
   :root {
-    /* Core palette - warm, natural, luxurious */
-    --background: 40 33% 98%;
-    --foreground: 30 10% 15%;
+    --background: 37 21% 93%;
+    --foreground: 30 12% 10%;
 
-    --card: 40 25% 97%;
-    --card-foreground: 30 10% 15%;
+    --card: 40 40% 97%;
+    --card-foreground: 30 12% 10%;
 
-    --popover: 40 33% 98%;
-    --popover-foreground: 30 10% 15%;
+    --popover: 40 40% 97%;
+    --popover-foreground: 30 12% 10%;
 
-    /* Primary - warm gold/bronze */
-    --primary: 35 45% 35%;
-    --primary-foreground: 40 33% 98%;
+    --primary: 30 12% 10%;
+    --primary-foreground: 40 40% 97%;
 
-    /* Secondary - soft beige */
-    --secondary: 35 25% 92%;
-    --secondary-foreground: 30 10% 20%;
+    --secondary: 40 13% 87%;
+    --secondary-foreground: 30 12% 10%;
 
-    /* Muted - cream tones */
-    --muted: 40 20% 94%;
-    --muted-foreground: 30 10% 37%;
+    --muted: 40 15% 90%;
+    --muted-foreground: 32 8% 31%;
 
-    /* Accent - golden highlight */
-    --accent: 12 23% 43%;
-    --accent-foreground: 30 10% 10%;
+    --accent: 39 77% 44%;
+    --accent-foreground: 30 12% 10%;
 
-    --destructive: 0 65% 50%;
+    --destructive: 0 65% 42%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 35 20% 88%;
-    --input: 35 20% 88%;
-    --ring: 12 23% 48%;
+    --border: 36 15% 84%;
+    --input: 36 12% 76%;
+    --ring: 39 77% 44%;
 
     --radius: 0.25rem;
 
-    /* Custom luxury tokens */
-    --gold: 12 23% 43%;
-    --gold-light: 12 18% 65%;
-    --cream: 40 33% 96%;
-    --cream-dark: 35 25% 90%;
-    --graphite: 30 10% 25%;
-    --graphite-light: 30 8% 40%;
+    /* Brand tokens. `gold` keeps its old name so every page moves together; it is now honey ink. */
+    --gold: 40 89% 29%;
+    --gold-light: 39 70% 62%;
+    --honey: 39 77% 44%;
+    --mineral: 80 4% 78%;
+    --cream: 40 40% 97%;
+    --cream-dark: 40 9% 88%;
+    --graphite: 30 12% 10%;
+    --graphite-light: 32 8% 31%;
 
-    /* Gradients */
-    --gradient-hero: linear-gradient(180deg, hsl(40 33% 98%) 0%, hsl(35 25% 94%) 100%);
-    --gradient-gold: linear-gradient(135deg, hsl(12 23% 48%) 0%, hsl(12 20% 40%) 100%);
-    --gradient-soft: linear-gradient(180deg, hsl(40 25% 97%) 0%, hsl(40 33% 98%) 100%);
+    --gradient-hero: none;
+    --gradient-gold: none;
+    --gradient-soft: none;
 
-    /* Shadows */
-    /* Layered, brand-tinted shadows (base → elevated → floating) */
-    --shadow-soft: 0 1px 2px hsl(12 23% 30% / 0.06), 0 4px 16px -6px hsl(12 23% 30% / 0.10);
-    --shadow-card: 0 2px 4px hsl(12 23% 30% / 0.05), 0 12px 32px -12px hsl(12 23% 30% / 0.18);
-    --shadow-elevated: 0 4px 8px hsl(12 23% 30% / 0.06), 0 28px 60px -20px hsl(12 23% 30% / 0.28);
+    /* Depth comes from photography; shadows stay barely there. */
+    --shadow-soft: 0 1px 2px hsl(30 12% 10% / 0.05);
+    --shadow-card: 0 1px 2px hsl(30 12% 10% / 0.05), 0 8px 24px -12px hsl(30 12% 10% / 0.14);
+    --shadow-elevated: 0 2px 6px hsl(30 12% 10% / 0.06), 0 24px 48px -20px hsl(30 12% 10% / 0.24);
 
-    /* Spring-like easing used across interactions */
     --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
 
-    /* Typography */
-    --font-serif: 'Playfair Display', Georgia, serif;
-    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-    /* Spacing */
     --section-padding: 6rem;
 
-    --sidebar-background: 40 25% 97%;
-    --sidebar-foreground: 30 10% 25%;
-    --sidebar-primary: 35 45% 35%;
-    --sidebar-primary-foreground: 40 33% 98%;
-    --sidebar-accent: 35 25% 92%;
-    --sidebar-accent-foreground: 30 10% 20%;
-    --sidebar-border: 35 20% 88%;
-    --sidebar-ring: 35 45% 35%;
+    --sidebar-background: 40 40% 97%;
+    --sidebar-foreground: 30 12% 10%;
+    --sidebar-primary: 30 12% 10%;
+    --sidebar-primary-foreground: 40 40% 97%;
+    --sidebar-accent: 40 13% 87%;
+    --sidebar-accent-foreground: 30 12% 10%;
+    --sidebar-border: 36 15% 84%;
+    --sidebar-ring: 39 77% 44%;
   }
 
   .dark {
-    --background: 30 15% 8%;
-    --foreground: 40 20% 92%;
-
-    --card: 30 12% 12%;
-    --card-foreground: 40 20% 92%;
-
-    --popover: 30 12% 10%;
-    --popover-foreground: 40 20% 92%;
-
-    --primary: 12 20% 52%;
-    --primary-foreground: 30 15% 8%;
-
-    --secondary: 30 10% 18%;
-    --secondary-foreground: 40 20% 88%;
-
-    --muted: 30 10% 15%;
-    --muted-foreground: 35 15% 55%;
-
-    --accent: 12 20% 42%;
-    --accent-foreground: 30 15% 8%;
-
-    --destructive: 0 60% 45%;
+    --background: 30 9% 8%;
+    --foreground: 37 25% 90%;
+    --card: 30 9% 12%;
+    --card-foreground: 37 25% 90%;
+    --popover: 30 9% 12%;
+    --popover-foreground: 37 25% 90%;
+    --primary: 37 25% 90%;
+    --primary-foreground: 30 9% 8%;
+    --secondary: 30 7% 18%;
+    --secondary-foreground: 37 25% 90%;
+    --muted: 30 7% 15%;
+    --muted-foreground: 35 12% 68%;
+    --accent: 39 77% 50%;
+    --accent-foreground: 30 9% 8%;
+    --destructive: 0 60% 50%;
     --destructive-foreground: 0 0% 100%;
-
-    --border: 30 10% 20%;
-    --input: 30 10% 20%;
-    --ring: 12 20% 52%;
-
-    --gold: 12 20% 52%;
-    --gold-light: 12 15% 38%;
-    --cream: 30 12% 12%;
-    --cream-dark: 30 10% 18%;
-    --graphite: 40 15% 80%;
-    --graphite-light: 35 12% 60%;
-
-    --gradient-hero: linear-gradient(180deg, hsl(30 15% 8%) 0%, hsl(30 12% 12%) 100%);
-    --gradient-gold: linear-gradient(135deg, hsl(12 20% 52%) 0%, hsl(12 18% 42%) 100%);
-    --gradient-soft: linear-gradient(180deg, hsl(30 12% 12%) 0%, hsl(30 15% 8%) 100%);
-
-    --shadow-soft: 0 4px 20px -4px hsl(0 0% 0% / 0.3);
-    --shadow-card: 0 8px 30px -8px hsl(0 0% 0% / 0.4);
-    --shadow-elevated: 0 20px 50px -15px hsl(0 0% 0% / 0.5);
-
-    --sidebar-background: 30 12% 10%;
-    --sidebar-foreground: 40 15% 80%;
-    --sidebar-primary: 12 20% 52%;
-    --sidebar-primary-foreground: 30 15% 8%;
-    --sidebar-accent: 30 10% 18%;
-    --sidebar-accent-foreground: 40 15% 85%;
-    --sidebar-border: 30 10% 20%;
-    --sidebar-ring: 12 20% 52%;
+    --border: 30 7% 22%;
+    --input: 30 7% 26%;
+    --ring: 39 77% 50%;
+    --gold: 40 70% 60%;
+    --gold-light: 39 70% 62%;
+    --honey: 39 77% 50%;
+    --mineral: 80 3% 30%;
+    --cream: 30 9% 12%;
+    --cream-dark: 30 7% 16%;
+    --graphite: 37 25% 90%;
+    --graphite-light: 35 12% 68%;
   }
 }
 
@@ -144,78 +122,67 @@
 
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
     @apply bg-background text-foreground antialiased;
     font-family: var(--font-sans);
-    line-height: 1.7;
+    font-size: 1.0625rem;
+    line-height: 1.65;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-serif);
-    @apply tracking-tight;
-    line-height: 1.15;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
   }
 
-  /* Visible, on-brand keyboard focus everywhere */
   :focus-visible {
-    outline: 2px solid hsl(var(--gold));
+    outline: 2px solid hsl(var(--honey));
     outline-offset: 3px;
   }
 
-  /* Selection styling */
   ::selection {
-    background-color: hsl(var(--accent) / 0.3);
+    background-color: hsl(var(--honey) / 0.35);
   }
 }
 
 @layer components {
   .luxury-container {
-    @apply max-w-7xl mx-auto px-6 lg:px-8;
+    @apply mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12;
   }
 
+  /* Section rhythm: 64 / 96 / 128 px */
   .section-padding {
-    @apply py-12 lg:py-16;
+    @apply py-16 md:py-24 lg:py-32;
   }
 
   .heading-display {
     font-family: var(--font-serif);
-    letter-spacing: -0.03em;
-    @apply text-[2.25rem] sm:text-5xl lg:text-6xl font-medium leading-[1.08];
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.04;
+    font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
   }
 
   .heading-section {
     font-family: var(--font-serif);
-    letter-spacing: -0.02em;
-    @apply text-3xl md:text-4xl font-medium leading-tight;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.08;
+    font-size: clamp(1.875rem, 1.4rem + 1.9vw, 2.75rem);
   }
 
+  /* Small sentence-case label above headings (no tracked capitals). */
   .eyebrow {
-    @apply block text-xs sm:text-sm font-medium uppercase tracking-[0.2em] text-gold;
+    @apply block text-sm font-medium text-gold;
   }
 
-  /* Soft paper grain over cream surfaces */
+  /* Kept as a no-op so existing markup stays valid; the new system has no texture overlay. */
   .grain {
     position: relative;
-    isolation: isolate;
-  }
-
-  .grain::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0.35;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.33 0 0 0 0 0.28 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  .glow-warm {
-    background:
-      radial-gradient(60% 50% at 80% 20%, hsl(var(--gold) / 0.12), transparent 70%),
-      radial-gradient(50% 40% at 10% 90%, hsl(35 60% 70% / 0.14), transparent 70%),
-      var(--gradient-hero);
   }
 
   .ease-spring {
@@ -223,7 +190,7 @@
   }
 
   .text-elegant {
-    @apply text-lg md:text-xl leading-relaxed text-muted-foreground;
+    @apply text-lg leading-relaxed text-muted-foreground md:text-xl;
   }
 
   .gold-accent {
@@ -236,7 +203,7 @@
 
   .link-underline::after {
     content: '';
-    @apply absolute bottom-0 left-0 w-full h-px bg-current;
+    @apply absolute bottom-0 left-0 h-px w-full bg-current;
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.4s var(--ease-spring);
@@ -246,42 +213,24 @@
   .link-underline:focus-visible::after {
     transform: scaleX(1);
   }
+
+  /* Horizontal scroll rows on phones (categories, story) */
+  .snap-row {
+    @apply flex snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden;
+  }
+
+  .snap-row > * {
+    @apply shrink-0 snap-start;
+  }
 }
 
 /* Swiper – Product Gallery */
 .product-gallery-swiper {
   --swiper-navigation-color: hsl(var(--foreground));
   --swiper-navigation-size: 20px;
-  --swiper-pagination-color: hsl(var(--gold, 35 45% 35%));
+  --swiper-pagination-color: hsl(var(--foreground));
   --swiper-pagination-bullet-inactive-color: hsl(var(--muted-foreground));
   --swiper-pagination-bullet-inactive-opacity: 0.35;
-}
-
-.product-gallery-swiper .swiper-button-prev,
-.product-gallery-swiper .swiper-button-next {
-  background: hsl(var(--background) / 0.85);
-  width: 40px;
-  height: 40px;
-  border-radius: 9999px;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  display: none;
-}
-
-@media (min-width: 768px) {
-  .product-gallery-swiper .swiper-button-prev,
-  .product-gallery-swiper .swiper-button-next {
-    display: flex;
-  }
-}
-
-.product-gallery-swiper:hover .swiper-button-prev,
-.product-gallery-swiper:hover .swiper-button-next {
-  opacity: 1;
-}
-
-.product-gallery-swiper .swiper-pagination {
-  bottom: 12px !important;
 }
 
 /* Respect reduced motion: no smooth scroll, no long animations */
