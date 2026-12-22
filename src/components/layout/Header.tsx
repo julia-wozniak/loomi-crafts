@@ -6,9 +6,9 @@ import { CartDrawer } from "@/components/CartDrawer";
 import { FREE_SHIPPING_THRESHOLD } from "@/stores/cartStore";
 import { formatPrice } from "@/lib/catalog/types";
 import logo from "@/assets/logo-wick.png";
-import candlesImg from "@/assets/hero-1.jpg";
-import traysImg from "@/assets/hero-2.jpg";
-import figurinesImg from "@/assets/about-closing-mood.webp";
+import candlesImg from "@/assets/scene-cat-candles.webp";
+import traysImg from "@/assets/scene-cat-trays.webp";
+import figurinesImg from "@/assets/scene-cat-figurines.webp";
 
 type NavItem = { label: string; path: string; image?: string; note?: string };
 

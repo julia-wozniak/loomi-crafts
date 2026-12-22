@@ -1,18 +1,18 @@
-import heroImage from '@/assets/hero-image.jpg';
-import product1 from '@/assets/product-1.jpg';
-import product2 from '@/assets/product-2.jpg';
-import product4 from '@/assets/product-4.jpg';
-import product5 from '@/assets/product-5.jpg';
+import heroImage from '@/assets/scene-blog-workshop.webp';
+import product1 from '@/assets/scene-blog-evening.webp';
+import product2 from '@/assets/scene-blog-candles.webp';
+import product4 from '@/assets/scene-blog-tray-candle.webp';
+import product5 from '@/assets/scene-blog-pantry.webp';
 import beeswaxProduction from '@/assets/blog-beeswax-production.jpg';
 import beeswaxCells from '@/assets/blog-beeswax-cells.jpg';
-import beeswaxHealthy1 from '@/assets/blog-beeswax-healthy-1.jpg';
-import beeswaxHealthy2 from '@/assets/blog-beeswax-healthy-2.jpg';
-import beeswaxHealthy3 from '@/assets/blog-beeswax-healthy-3.jpg';
-import beeswaxHealthy4 from '@/assets/blog-beeswax-healthy-4.jpg';
+import beeswaxHealthy1 from '@/assets/scene-blog-pouring.webp';
+import beeswaxHealthy2 from '@/assets/scene-blog-window-candles.webp';
+import beeswaxHealthy3 from '@/assets/scene-blog-heart-candle.webp';
+import beeswaxHealthy4 from '@/assets/scene-blog-still-life.webp';
 import minimalism1 from '@/assets/blog-minimalism-1.jpg';
-import minimalism2 from '@/assets/blog-minimalism-2.jpg';
+import minimalism2 from '@/assets/scene-blog-trays.webp';
 import minimalism3 from '@/assets/blog-minimalism-3.jpg';
-import minimalism4 from '@/assets/blog-minimalism-4.jpg';
+import minimalism4 from '@/assets/scene-blog-star-tray.webp';
 import minimalism5 from '@/assets/blog-minimalism-5.jpg';
 import minDecor1 from '@/assets/blog-minimalism-decor-1.jpg';
 import minDecor2 from '@/assets/blog-minimalism-decor-2.jpg';
@@ -369,7 +369,7 @@ const postsData: Record<Lang, Record<string, BlogPostData>> = {
         { type: 'paragraph', content: 'Ale czy zastanawiałeś się kiedyś, co dokładnie spala się w Twojej świecy?' },
         { type: 'paragraph', content: 'Jeszcze kilka lat temu większość z nas wybierała świece głównie ze względu na wygląd i zapach. Dziś coraz więcej osób świadomie sięga po świece z wosku pszczelego, szukając nie tylko klimatu, ale też bezpieczeństwa i jakości powietrza w domu.' },
         { type: 'paragraph', content: 'Ten artykuł pomoże Ci zrozumieć, dlaczego to wybór, który naprawdę ma znaczenie.' },
-        { type: 'image', src: beeswaxHealthy2, alt: 'Świece z wosku pszczelego na drewnianym stole' },
+        { type: 'image', src: beeswaxHealthy2, alt: 'Świece z wosku pszczelego na wapiennym parapecie przy oknie' },
         { type: 'heading2', content: 'Czym jest wosk pszczeli, a czym parafina?' },
         { type: 'heading3', content: 'Wosk pszczeli – naturalny surowiec od pszczół' },
         { type: 'paragraph', content: 'Wosk pszczeli to w 100% naturalna substancja produkowana przez pszczoły. Powstaje jako efekt uboczny tworzenia plastrów w ulu.' },
@@ -407,7 +407,7 @@ const postsData: Record<Lang, Record<string, BlogPostData>> = {
           'nie zawierają syntetycznych dodatków',
         ]},
         { type: 'paragraph', content: 'Niektóre źródła sugerują również, że mogą emitować niewielkie ilości jonów ujemnych, które wiążą zanieczyszczenia powietrza – choć temat ten nadal wymaga dalszych badań.' },
-        { type: 'image', src: beeswaxHealthy3, alt: 'Wieczorna atmosfera ze świecami z wosku pszczelego' },
+        { type: 'image', src: beeswaxHealthy3, alt: 'Zapalona świeca w kształcie serca na marmurkowej podstawce z gipsu' },
         { type: 'heading2', content: 'Korzyści zdrowotne wosku pszczelego' },
         { type: 'paragraph', content: 'W kontekście frazy „świece z wosku pszczelego zdrowie" warto mówić konkretnie – bez mitów.' },
         { type: 'heading3', content: 'Co jest potwierdzone:' },
@@ -437,7 +437,7 @@ const postsData: Record<Lang, Record<string, BlogPostData>> = {
           '**wsparcie dla małych, ekologicznych marek**',
         ]},
         { type: 'paragraph', content: 'W świecie masowej produkcji to właśnie rękodzieło przywraca znaczenie słowu „autentyczność".' },
-        { type: 'image', src: beeswaxHealthy4, alt: 'Świece handmade z wosku pszczelego z dekoracjami' },
+        { type: 'image', src: beeswaxHealthy4, alt: 'Świeca z wosku pszczelego, gipsowy zajączek i marmurkowe tacki' },
         { type: 'heading2', content: 'Jak wybrać bezpieczne świece do domu?' },
         { type: 'heading3', content: '1. Sprawdź skład' },
         { type: 'list', items: ['100% wosk pszczeli', 'brak parafiny i sztucznych dodatków'] },
@@ -493,7 +493,7 @@ const postsData: Record<Lang, Record<string, BlogPostData>> = {
         { type: 'list', items: ['drewno', 'len', 'ceramika', 'świece ekologiczne', 'dekoracje z gipsu'] },
         { type: 'heading2', content: 'Jak łączyć świece z dekoracjami gipsowymi?' },
         { type: 'paragraph', content: 'Połączenie świec handmade i gipsowych dodatków daje wyjątkowy efekt.' },
-        { type: 'image', src: minimalism2, alt: 'Świece z wosku pszczelego z gipsowymi dekoracjami na drewnianym stole' },
+        { type: 'image', src: minimalism2, alt: 'Gipsowe tacki z biżuterią na dębowej komodzie' },
         { type: 'heading3', content: 'Sprawdzone zestawienia:' },
         { type: 'list', items: ['świeca + gipsowa podstawka', 'zestaw kilku świec o różnych wysokościach', 'dekoracyjne formy (np. tace, figurki)'] },
         { type: 'paragraph', content: '✔️ Klucz: zachować prostotę i przestrzeń.' },
@@ -508,7 +508,7 @@ const postsData: Record<Lang, Record<string, BlogPostData>> = {
         { type: 'list', items: ['jedna większa świeca', 'mała dekoracja gipsowa', 'miękkie światło'] },
         { type: 'heading3', content: 'Łazienka' },
         { type: 'list', items: ['świeca + minimalistyczna półka', 'naturalne dodatki (np. drewno)'] },
-        { type: 'image', src: minimalism4, alt: 'Minimalistyczne wnętrze ze świecami i dekoracjami gipsowymi' },
+        { type: 'image', src: minimalism4, alt: 'Taca w kształcie rozgwiazdy z pierścionkami na trawertynowej półce' },
         { type: 'heading2', content: 'Zastosowanie świec w domu – więcej niż dekoracja' },
         { type: 'paragraph', content: 'Świece ekologiczne pełnią kilka funkcji: budują atmosferę, wspierają relaks, podkreślają styl wnętrza i są bezpiecznym źródłem światła.' },
         { type: 'heading2', content: 'FAQ – najczęstsze pytania' },
@@ -905,7 +905,7 @@ const postsData: Record<Lang, Record<string, BlogPostData>> = {
         { type: 'paragraph', content: 'Imagine a peaceful evening. Warm candlelight, silence, the scent of nature. One of those moments when your home truly becomes a sanctuary.' },
         { type: 'paragraph', content: 'But have you ever wondered what exactly burns in your candle?' },
         { type: 'paragraph', content: 'A few years ago, most of us chose candles mainly for their appearance and scent. Today, more and more people consciously reach for beeswax candles, seeking not only atmosphere but also safety and indoor air quality.' },
-        { type: 'image', src: beeswaxHealthy2, alt: 'Beeswax candles on a wooden table' },
+        { type: 'image', src: beeswaxHealthy2, alt: 'Beeswax candles on a limestone window ledge' },
         { type: 'heading2', content: 'What is beeswax and what is paraffin?' },
         { type: 'heading3', content: 'Beeswax – a natural raw material from bees' },
         { type: 'paragraph', content: 'Beeswax is a 100% natural substance produced by bees. It is created as a by-product of building honeycombs in the hive.' },
@@ -917,13 +917,13 @@ const postsData: Record<Lang, Record<string, BlogPostData>> = {
         { type: 'heading2', content: 'Impact of candles on indoor air quality' },
         { type: 'paragraph', content: 'Studies indicate that burning paraffin candles can generate soot (PM particles) and volatile organic compounds (VOCs).' },
         { type: 'paragraph', content: 'Beeswax candles burn more evenly and slowly, emit minimal smoke, and contain no synthetic additives.' },
-        { type: 'image', src: beeswaxHealthy3, alt: 'Cozy evening atmosphere with beeswax candles' },
+        { type: 'image', src: beeswaxHealthy3, alt: 'A lit heart candle on a marbled gypsum tray' },
         { type: 'heading2', content: 'Health benefits of beeswax' },
         { type: 'list', items: ['**no toxic additives**', '**no artificial fragrances**', '**lower risk of harmful emissions**'] },
         { type: 'paragraph', content: 'Beeswax candles are a **safer choice**, though they are not a "cure" – they are a natural light source with a better health profile.' },
         { type: 'heading2', content: 'Why choose handmade candles?' },
         { type: 'list', items: ['**controlled composition**', '**handmade = premium quality**', '**unique design**', '**support for small, eco-friendly brands**'] },
-        { type: 'image', src: beeswaxHealthy4, alt: 'Handmade beeswax candles with decorations' },
+        { type: 'image', src: beeswaxHealthy4, alt: 'Beeswax candle, gypsum bunny and marbled trays' },
         { type: 'heading2', content: 'How to choose safe candles for your home?' },
         { type: 'list', items: ['100% beeswax', 'cotton or wooden wick, no lead', 'avoid intense chemical fragrances', 'choose trusted brands that communicate their composition'] },
         { type: 'divider' },
@@ -950,7 +950,7 @@ const postsData: Record<Lang, Record<string, BlogPostData>> = {
         { type: 'list', items: ['wood', 'linen', 'ceramics', 'eco candles', 'gypsum decorations'] },
         { type: 'heading2', content: 'How to combine candles with gypsum decorations?' },
         { type: 'paragraph', content: 'The combination of handmade candles and gypsum accessories creates an exceptional effect.' },
-        { type: 'image', src: minimalism2, alt: 'Beeswax candles with gypsum decor on wooden table' },
+        { type: 'image', src: minimalism2, alt: 'Gypsum trays with jewellery on an oak dresser' },
         { type: 'heading3', content: 'Proven combinations:' },
         { type: 'list', items: ['candle + gypsum base', 'set of candles at different heights', 'decorative forms (trays, figurines)'] },
         { type: 'heading2', content: 'Colors and forms in minimalist style' },
@@ -963,7 +963,7 @@ const postsData: Record<Lang, Record<string, BlogPostData>> = {
         { type: 'list', items: ['one larger candle', 'small gypsum decoration', 'soft lighting'] },
         { type: 'heading3', content: 'Bathroom' },
         { type: 'list', items: ['candle + minimalist shelf', 'natural accents (e.g. wood)'] },
-        { type: 'image', src: minimalism4, alt: 'Minimalist interior with candles and gypsum decorations' },
+        { type: 'image', src: minimalism4, alt: 'Starfish tray with rings on a travertine shelf' },
         { type: 'heading2', content: 'Using candles at home – more than decoration' },
         { type: 'paragraph', content: 'Eco candles serve multiple functions: building atmosphere, supporting relaxation, enhancing interior style, and providing safe lighting.' },
         { type: 'heading2', content: 'FAQ' },
@@ -1350,19 +1350,19 @@ const postsData: Record<Lang, Record<string, BlogPostData>> = {
         { type: 'heading2', content: 'Introducción – la luz que importa' },
         { type: 'paragraph', content: 'Imagina una tarde tranquila. Luz cálida de velas, silencio, aroma de naturaleza. Uno de esos momentos en que tu hogar se convierte en un refugio.' },
         { type: 'paragraph', content: '¿Pero alguna vez te preguntaste qué se quema exactamente en tu vela?' },
-        { type: 'image', src: beeswaxHealthy2, alt: 'Velas de cera de abeja sobre mesa de madera' },
+        { type: 'image', src: beeswaxHealthy2, alt: 'Beeswax candles on a limestone window ledge' },
         { type: 'heading2', content: '¿Qué es la cera de abeja y qué es la parafina?' },
         { type: 'list', items: ['natural, biodegradable', 'aroma suave a miel', 'combustión sin aditivos químicos'] },
         { type: 'paragraph', content: 'La parafina es un subproducto del refinado del petróleo con potencial emisión de compuestos químicos.' },
         { type: 'divider' },
         { type: 'heading2', content: 'Impacto de las velas en la calidad del aire interior' },
         { type: 'paragraph', content: 'Las velas de parafina pueden generar hollín y compuestos orgánicos volátiles. Las velas de cera de abeja se queman de manera más uniforme y limpia.' },
-        { type: 'image', src: beeswaxHealthy3, alt: 'Atmósfera acogedora con velas de cera de abeja' },
+        { type: 'image', src: beeswaxHealthy3, alt: 'A lit heart candle on a marbled gypsum tray' },
         { type: 'heading2', content: 'Beneficios para la salud' },
         { type: 'list', items: ['**sin aditivos tóxicos**', '**sin aromas artificiales**', '**menor riesgo de emisiones nocivas**'] },
         { type: 'heading2', content: '¿Por qué elegir velas artesanales?' },
         { type: 'list', items: ['**composición controlada**', '**hecho a mano = calidad premium**', '**diseño único**', '**apoyo a marcas pequeñas y ecológicas**'] },
-        { type: 'image', src: beeswaxHealthy4, alt: 'Velas artesanales de cera de abeja con decoraciones' },
+        { type: 'image', src: beeswaxHealthy4, alt: 'Beeswax candle, gypsum bunny and marbled trays' },
         { type: 'heading2', content: 'Resumen – una elección consciente que marca la diferencia' },
         { type: 'paragraph', content: 'Elegir una vela es más que estética. Es una decisión sobre la calidad del aire, la seguridad y el impacto ambiental.' },
         { type: 'quote', content: 'Si buscas algo más que una vela común – elige velas artesanales premium. Naturales, ecológicas y elaboradas con pasión.' },
@@ -1386,7 +1386,7 @@ const postsData: Record<Lang, Record<string, BlogPostData>> = {
         { type: 'list', items: ['madera', 'lino', 'cerámica', 'velas ecológicas', 'decoraciones de yeso'] },
         { type: 'heading2', content: '¿Cómo combinar velas con decoraciones de yeso?' },
         { type: 'paragraph', content: 'La combinación de velas artesanales y accesorios de yeso crea un efecto excepcional.' },
-        { type: 'image', src: minimalism2, alt: 'Velas de cera de abeja con decoración de yeso en mesa de madera' },
+        { type: 'image', src: minimalism2, alt: 'Gypsum trays with jewellery on an oak dresser' },
         { type: 'heading3', content: 'Combinaciones probadas:' },
         { type: 'list', items: ['vela + base de yeso', 'set de velas de diferentes alturas', 'formas decorativas (bandejas, figuritas)'] },
         { type: 'heading2', content: 'Colores y formas en estilo minimalista' },
@@ -1399,7 +1399,7 @@ const postsData: Record<Lang, Record<string, BlogPostData>> = {
         { type: 'list', items: ['una vela grande', 'pequeña decoración de yeso', 'luz suave'] },
         { type: 'heading3', content: 'Baño' },
         { type: 'list', items: ['vela + estante minimalista', 'acentos naturales (ej. madera)'] },
-        { type: 'image', src: minimalism4, alt: 'Interior minimalista con velas y decoraciones de yeso' },
+        { type: 'image', src: minimalism4, alt: 'Starfish tray with rings on a travertine shelf' },
         { type: 'heading2', content: 'Uso de velas en casa – más que decoración' },
         { type: 'paragraph', content: 'Las velas ecológicas cumplen múltiples funciones: crean atmósfera, apoyan la relajación, realzan el estilo interior y proporcionan iluminación segura.' },
         { type: 'heading2', content: 'Preguntas frecuentes' },

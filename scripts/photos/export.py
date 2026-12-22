@@ -2,6 +2,7 @@
 
   python scripts/photos/export.py review              # writes .tmp/photos/review.html
   python scripts/photos/export.py export picks.json   # {"home-hero": "v1-2k", "pairing": "v2-2k", ...}
+  Extra uses of other variants: {"any-key": {"shot": "cat-candles", "variant": "v2", "name": "blog-candles"}}
 
 Export names: src/assets/scene-<shot>.webp (long edge <= 1600, quality 82).
 home-hero also gets scene-home-hero-1200.webp and scene-home-hero-720.webp.
@@ -67,13 +68,20 @@ def save_webp(im: Image.Image, dest: Path, long_edge: int) -> None:
 
 def export(picks_file: str) -> None:
     picks = json.loads(Path(picks_file).read_text(encoding="utf-8"))
-    for shot, variant in picks.items():
+    for key, variant in picks.items():
+        # value is "v1" (exports scene-<shot>.webp) or {"shot": ..., "variant": ..., "name": ...}
+        name = None
+        shot = key
+        if isinstance(variant, dict):
+            shot, name, variant = variant["shot"], variant["name"], variant["variant"]
         src = OUT / shot / f"{variant}.png"
         if not src.exists():
             sys.exit(f"Missing {src}")
         im = Image.open(src).convert("RGB")
         print(shot, "<-", src.name, im.size)
-        if shot == "home-hero":
+        if name:
+            save_webp(im, ASSETS / f"scene-{name}.webp", 1600)
+        elif shot == "home-hero":
             for w in (1200, 720):
                 h = round(im.height * w / im.width)
                 im.resize((w, h), Image.LANCZOS).save(ASSETS / f"scene-home-hero-{w}.webp", "WEBP", quality=82, method=6)
