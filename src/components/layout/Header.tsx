@@ -59,7 +59,7 @@ export const Header = () => {
     >
       <div className="luxury-container">
         <div className="flex h-16 items-center justify-between lg:h-20">
-          <Link to="/" className="flex items-center rounded-sm" aria-label="Loomi Crafts — strona główna">
+          <Link to="/" className="flex items-center rounded-sm" aria-label="Loomi Crafts – strona główna">
             <img src={loomiLogo} alt="Loomi Crafts" className="h-14 w-auto lg:h-16" width={100} height={100} />
           </Link>
 

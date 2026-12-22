@@ -22,7 +22,7 @@ const ROUTE_META: Record<string, RouteMeta> = {
   "/pages/about": {
     title: "O mnie | Loomicrafts",
     description:
-      "Poznaj historię Loomicrafts — pracowni, w której każda podstawka z gipsu i świeca z wosku pszczelego powstaje ręcznie, w małych partiach.",
+      "Poznaj historię Loomicrafts – pracowni, w której każda podstawka z gipsu i świeca z wosku pszczelego powstaje ręcznie, w małych partiach.",
   },
   "/pages/products": {
     title: "Produkty | Dekoracje z gipsu i świece z wosku pszczelego",
@@ -32,12 +32,12 @@ const ROUTE_META: Record<string, RouteMeta> = {
   "/pages/blog": {
     title: "Blog | Inspiracje i porady Loomicrafts",
     description:
-      "Artykuły o rękodziele, wosku pszczelim i dekorowaniu wnętrz — inspiracje i praktyczne porady od pracowni Loomicrafts.",
+      "Artykuły o rękodziele, wosku pszczelim i dekorowaniu wnętrz – inspiracje i praktyczne porady od pracowni Loomicrafts.",
   },
   "/pages/custom-order": {
     title: "Zamówienia indywidualne | Loomicrafts",
     description:
-      "Zamów dekoracje z gipsu lub świece z wosku pszczelego w indywidualnym kolorze, rozmiarze i zapachu — idealne na prezent lub event.",
+      "Zamów dekoracje z gipsu lub świece z wosku pszczelego w indywidualnym kolorze, rozmiarze i zapachu – idealne na prezent lub event.",
   },
   "/pages/faq": {
     title: "Często zadawane pytania | Loomicrafts",
@@ -47,7 +47,7 @@ const ROUTE_META: Record<string, RouteMeta> = {
   "/pages/returns": {
     title: "Zwroty i wymiany | Loomicrafts",
     description:
-      "Zasady zwrotów i wymian w Loomicrafts — dowiedz się, jak odesłać zamówienie i w jakim terminie otrzymasz zwrot płatności.",
+      "Zasady zwrotów i wymian w Loomicrafts – dowiedz się, jak odesłać zamówienie i w jakim terminie otrzymasz zwrot płatności.",
   },
   "/pages/delivery": {
     title: "Dostawa i płatności | Loomicrafts",
@@ -67,7 +67,7 @@ const ROUTE_META: Record<string, RouteMeta> = {
   "/pages/terms": {
     title: "Regulamin | Loomicrafts",
     description:
-      "Regulamin sklepu Loomicrafts — warunki zamówień, dostawy, płatności oraz prawa i obowiązki kupującego.",
+      "Regulamin sklepu Loomicrafts – warunki zamówień, dostawy, płatności oraz prawa i obowiązki kupującego.",
   },
   "/pages/privacy-policy": {
     title: "Polityka prywatności | Loomicrafts",
@@ -82,7 +82,7 @@ const ROUTE_META: Record<string, RouteMeta> = {
   "/pages/contact": {
     title: "Kontakt | Loomicrafts",
     description:
-      "Napisz do pracowni Loomicrafts — pytania o produkty, zamówienia indywidualne i współpracę. Odpowiadamy zwykle w 24 godziny.",
+      "Napisz do pracowni Loomicrafts – pytania o produkty, zamówienia indywidualne i współpracę. Odpowiadamy zwykle w 24 godziny.",
   },
   "/pages/login": {
     title: "Zaloguj się | Loomicrafts",

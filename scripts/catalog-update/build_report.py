@@ -76,7 +76,7 @@ def pl(n, dec=0):
 
 # Candle zł/100 g: market points (with per100) vs Loomi new range
 bars = [{"label": f"{m['shop']} – {m['item']}", "v": float(m["per100"].split()[0].replace(",", ".")), "kind": "rynek", "ok": m["confirmed"]}
-        for m in market if m["per100"] != "—"]
+        for m in market if m["per100"] != "–"]
 med = sorted(r["p100n"] for r in rows if r["p100n"] and r["w"] >= 150)
 bars.append({"label": "Loomi – świece 150–410 g (mediana nowych cen)", "v": med[len(med) // 2], "kind": "loomi", "ok": True})
 small = sorted(r["p100n"] for r in rows if r["p100n"] and r["w"] < 150)

@@ -127,7 +127,7 @@ export const CollectionsShowcase = ({ limit }: CollectionsShowcaseProps) => {
           </div>
         ) : visible.length === 0 ? (
           <p className="py-16 text-center text-muted-foreground">
-            Ta kolekcja jest właśnie uzupełniana — wróć wkrótce.
+            Ta kolekcja jest właśnie uzupełniana – wróć wkrótce.
           </p>
         ) : (
           <div

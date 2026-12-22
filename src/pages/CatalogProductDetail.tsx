@@ -56,13 +56,13 @@ function careText(product: CatalogProduct): string[] {
   if (product.type === "Świece") {
     return [
       "Przed każdym zapaleniem skróć knot do ok. 5 mm.",
-      "Pal świecę na stabilnej, żaroodpornej powierzchni — najlepiej na podstawce z gipsu polimerowego.",
+      "Pal świecę na stabilnej, żaroodpornej powierzchni – najlepiej na podstawce z gipsu polimerowego.",
       "Nie pal dłużej niż 3–4 godziny jednorazowo i nie zostawiaj płomienia bez nadzoru.",
       "Trzymaj z dala od przeciągów, dzieci i zwierząt.",
     ];
   }
   return [
-    "Przecieraj miękką, lekko wilgotną ściereczką — bez detergentów i szorstkich gąbek.",
+    "Przecieraj miękką, lekko wilgotną ściereczką – bez detergentów i szorstkich gąbek.",
     "Nie zanurzaj w wodzie i nie myj w zmywarce.",
     "Unikaj kontaktu z olejami i kosmetykami barwiącymi.",
     "Pod świecę stosuj wkładkę lub podgrzewacz w osłonce.",
@@ -126,7 +126,7 @@ const CatalogProductDetail = () => {
         description={
           product.seo_description ||
           shortDescription ||
-          `${product.title_pl} — rękodzieło Loomi Crafts, stworzone przeze mnie z pasją.`
+          `${product.title_pl} – rękodzieło Loomi Crafts, stworzone przeze mnie z pasją.`
         }
         path={`/pages/collections/${product.handle}`}
         type="product"
@@ -215,7 +215,7 @@ const CatalogProductDetail = () => {
                 className="mt-8 w-full rounded-xl shadow-soft hover:-translate-y-0.5 hover:shadow-card sm:w-auto"
                 onClick={() => add(product)}
                 disabled={isPending}
-                aria-label={`Dodaj do koszyka — ${product.title_pl}`}
+                aria-label={`Dodaj do koszyka – ${product.title_pl}`}
               >
                 {isPending ? (
                   <Loader2 className="h-5 w-5 animate-spin" />
@@ -270,8 +270,8 @@ const CatalogProductDetail = () => {
               <h2 className="mb-4 font-serif text-3xl font-medium">Dopasuj do kompletu</h2>
               <p className="text-sm leading-relaxed text-muted-foreground">
                 {product.type === "Świece"
-                  ? "Postaw świecę na podstawce z gipsu polimerowego — ochronisz powierzchnię i dopełnisz kompozycję."
-                  : "Dodaj świecę z wosku pszczelego — ciepłe światło i naturalny zapach miodu dopełnią tę dekorację."}
+                  ? "Postaw świecę na podstawce z gipsu polimerowego – ochronisz powierzchnię i dopełnisz kompozycję."
+                  : "Dodaj świecę z wosku pszczelego – ciepłe światło i naturalny zapach miodu dopełnią tę dekorację."}
               </p>
             </div>
 
@@ -338,7 +338,7 @@ const CatalogProductDetail = () => {
                 className="shrink-0 rounded-xl px-5"
                 onClick={() => add(product)}
                 disabled={isPending}
-                aria-label={`Dodaj do koszyka — ${product.title_pl}`}
+                aria-label={`Dodaj do koszyka – ${product.title_pl}`}
               >
                 {isPending ? <Loader2 className="h-5 w-5 animate-spin" /> : <><ShoppingCart className="mr-1 h-5 w-5" />Do koszyka</>}
               </Button>

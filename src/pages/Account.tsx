@@ -90,7 +90,7 @@ const Account = () => {
                     <ul className="mt-3 space-y-1 text-sm text-muted-foreground">
                       {order.order_items?.map((item) => (
                         <li key={item.id}>
-                          {item.quantity} × {item.title} — {formatPrice(Number(item.unit_price_pln))}
+                          {item.quantity} × {item.title} – {formatPrice(Number(item.unit_price_pln))}
                         </li>
                       ))}
                     </ul>

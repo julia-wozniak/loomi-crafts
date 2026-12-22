@@ -67,7 +67,7 @@ const Contact = () => {
               {t('contact.subtitle')}
             </motion.span>
             <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="heading-display text-foreground mb-6">
-              {t('contact.title')} —{' '}<span className="italic">{t('contact.title.italic')}</span>
+              {t('contact.title')} –{' '}<span className="italic">{t('contact.title.italic')}</span>
             </motion.h1>
             <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.15 }} className="mb-4">
               <Link to="/pages/custom-order" className="inline-flex items-center gap-2 text-gold hover:text-gold/80 font-medium transition-colors">

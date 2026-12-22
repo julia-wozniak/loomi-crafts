@@ -92,7 +92,7 @@ export const CatalogProductCard = ({ product, compact = false }: CatalogProductC
             type="button"
             onClick={() => add(product)}
             disabled={isPending}
-            aria-label={`Dodaj do koszyka — ${product.title_pl}`}
+            aria-label={`Dodaj do koszyka – ${product.title_pl}`}
             className="relative z-10 inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full border-2 border-gold px-0 text-sm font-medium text-gold transition-[transform,background-color,color] duration-300 ease-spring hover:bg-gold hover:text-background active:scale-95 disabled:opacity-60 sm:rounded-xl sm:px-4"
           >
             {isPending ? (

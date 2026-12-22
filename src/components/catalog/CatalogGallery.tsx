@@ -28,7 +28,7 @@ export const CatalogGallery = ({ images, title }: CatalogGalleryProps) => {
         type="button"
         onClick={() => setZoomOpen(true)}
         className="group relative block w-full overflow-hidden rounded-2xl bg-cream-dark shadow-soft"
-        aria-label={`Powiększ zdjęcie — ${title}`}
+        aria-label={`Powiększ zdjęcie – ${title}`}
       >
         <img
           src={getOptimizedImageUrl(current, 1200)}
@@ -55,7 +55,7 @@ export const CatalogGallery = ({ images, title }: CatalogGalleryProps) => {
             >
               <img
                 src={getOptimizedImageUrl(image, 200)}
-                alt={`${title} — miniatura ${index + 1}`}
+                alt={`${title} – miniatura ${index + 1}`}
                 className="h-full w-full object-cover"
                 loading="lazy"
               />
