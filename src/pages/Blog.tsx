@@ -24,7 +24,7 @@ const Blog = () => {
   return (
     <Layout>
       {/* Header */}
-      <section className="section-padding bg-background">
+      <section className="page-hero bg-background">
         <div className="luxury-container">
           <div className="max-w-3xl mx-auto text-center">
             <motion.span initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-sm font-medium tracking-[0.2em] uppercase text-gold mb-6 block">
@@ -43,7 +43,7 @@ const Blog = () => {
       {/* Featured */}
       {featured && (
         <section className="bg-cream">
-          <div className="luxury-container section-padding">
+          <div className="luxury-container section-compact">
             <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
               <Link to={`/pages/blog/${featured.id}`} className="block group" aria-label={`${t('blog.readMore')}: ${featured.title}`}>
                 <div className="grid lg:grid-cols-2 gap-12 items-center max-w-5xl mx-auto">
@@ -81,7 +81,7 @@ const Blog = () => {
       )}
 
       {/* Articles Grid */}
-      <section className="section-padding bg-background">
+      <section className="section-compact bg-background">
         <div className="luxury-container">
           <motion.div variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-100px' }} className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {posts.slice(1).map((post) => (
@@ -104,7 +104,7 @@ const Blog = () => {
       </section>
 
       {/* Newsletter */}
-      <section className="section-padding bg-cream-dark">
+      <section className="section-compact bg-cream-dark">
         <div className="luxury-container">
           <NewsletterForm source="blog" />
         </div>
