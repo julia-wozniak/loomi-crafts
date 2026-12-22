@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { EmbeddedCheckoutProvider, EmbeddedCheckout } from '@stripe/react-stripe-js';
 import { Layout } from '@/components/layout/Layout';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -12,15 +11,14 @@ import { supabase } from '@/integrations/supabase/client';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useCartStore, SHIPPING_METHODS } from '@/stores/cartStore';
 import { formatPrice } from '@/lib/catalog/types';
-import { getStripe, getStripeEnvironment } from '@/lib/stripe';
 import { toast } from 'sonner';
 
 const Checkout = () => {
   const { t } = useLanguage();
-  const { items, shippingMethod, setShippingMethod, getSubtotal, getShippingCost, getTotalPrice } =
+  const navigate = useNavigate();
+  const { items, shippingMethod, setShippingMethod, getSubtotal, getShippingCost, getTotalPrice, clearCart } =
     useCartStore();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [clientSecret, setClientSecret] = useState<string | null>(null);
   const [form, setForm] = useState({
     firstName: '',
     lastName: '',
@@ -42,39 +40,73 @@ const Checkout = () => {
     if (items.length === 0) return;
     setIsSubmitting(true);
 
-    const { data, error } = await supabase.functions.invoke('create-checkout', {
+    const customer = {
+      firstName: form.firstName.trim(),
+      lastName: form.lastName.trim(),
+      email: form.email.trim(),
+      phone: form.phone.trim() || null,
+      addressLine1: form.addressLine1.trim(),
+      addressLine2: form.addressLine2.trim() || null,
+      city: form.city.trim(),
+      postalCode: form.postalCode.trim(),
+      country: form.country.trim() || 'PL',
+      notes: form.notes.trim() || null,
+    };
+
+    // Saves the order with prices taken from the database, not from the browser.
+    const { data, error } = await supabase.functions.invoke('create-order', {
       body: {
         items: items.map((i) => ({ handle: i.handle, quantity: i.quantity })),
-        customer: {
-          firstName: form.firstName.trim(),
-          lastName: form.lastName.trim(),
-          email: form.email.trim(),
-          phone: form.phone.trim() || null,
-          addressLine1: form.addressLine1.trim(),
-          addressLine2: form.addressLine2.trim() || null,
-          city: form.city.trim(),
-          postalCode: form.postalCode.trim(),
-          country: form.country.trim() || 'PL',
-          notes: form.notes.trim() || null,
-        },
+        customer,
         shippingMethod,
-        returnUrl: `${window.location.origin}/pages/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
-        environment: getStripeEnvironment(),
       },
     });
 
-    setIsSubmitting(false);
-
-    if (error || !data?.clientSecret) {
+    if (error || !data?.orderNumber) {
+      setIsSubmitting(false);
       toast.error(t('checkout.error'));
       return;
     }
 
-    setClientSecret(data.clientSecret);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const orderNumber: string = data.orderNumber;
+    const total: number = Number(data.total);
+
+    // Notify the shop by email. The order is already saved, so a failed email must not block the customer.
+    const shippingLabel = SHIPPING_METHODS.find((m) => m.id === shippingMethod)?.labelPl ?? shippingMethod;
+    const message = [
+      `Nowe zamówienie ${orderNumber} (do opłacenia BLIK / przelewem)`,
+      '',
+      ...items.map((i) => `${i.quantity} × ${i.title}`),
+      '',
+      `Produkty: ${formatPrice(Number(data.subtotal))}`,
+      `Dostawa (${shippingLabel}): ${formatPrice(Number(data.shipping))}`,
+      `Razem: ${formatPrice(total)}`,
+      '',
+      `${customer.firstName} ${customer.lastName}`,
+      `E-mail: ${customer.email}`,
+      customer.phone ? `Telefon: ${customer.phone}` : null,
+      `Adres: ${customer.addressLine1}${customer.addressLine2 ? `, ${customer.addressLine2}` : ''}, ${customer.postalCode} ${customer.city}, ${customer.country}`,
+      customer.notes ? `\nUwagi: ${customer.notes}` : null,
+    ]
+      .filter((line) => line !== null)
+      .join('\n');
+
+    await supabase.functions
+      .invoke('send-contact-email', {
+        body: {
+          name: `${customer.firstName} ${customer.lastName}`,
+          email: customer.email,
+          subject: `Nowe zamówienie ${orderNumber}`,
+          message,
+        },
+      })
+      .catch(() => undefined);
+
+    clearCart();
+    navigate(`/pages/checkout/success?order=${encodeURIComponent(orderNumber)}&total=${total}`);
   };
 
-  if (items.length === 0 && !clientSecret) {
+  if (items.length === 0) {
     return (
       <Layout>
         <section className="section-padding bg-background min-h-[60vh]">
@@ -83,25 +115,6 @@ const Checkout = () => {
             <Button variant="luxury" size="lg" asChild>
               <Link to="/pages/collections">{t('cart.browse')}</Link>
             </Button>
-          </div>
-        </section>
-      </Layout>
-    );
-  }
-
-  if (clientSecret) {
-    return (
-      <Layout>
-        <section className="section-padding bg-background">
-          <div className="luxury-container max-w-3xl mx-auto">
-            <span className="text-sm font-medium tracking-[0.2em] uppercase text-gold mb-4 block text-center">
-              {t('checkout.subtitle')}
-            </span>
-            <h1 className="heading-section text-center mb-4">{t('checkout.payment.title')}</h1>
-            <p className="text-center text-muted-foreground mb-10">{t('checkout.payment.subtitle')}</p>
-            <EmbeddedCheckoutProvider stripe={getStripe()} options={{ clientSecret }}>
-              <EmbeddedCheckout />
-            </EmbeddedCheckoutProvider>
           </div>
         </section>
       </Layout>
