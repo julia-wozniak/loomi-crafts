@@ -35,30 +35,31 @@ export const CookieBanner = () => {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
           transition={{ duration: 0.4, ease: 'easeOut' }}
-          className="fixed bottom-0 left-0 right-0 z-50 p-4 md:p-6"
+          className="fixed inset-x-0 bottom-0 z-50 p-2 sm:p-4"
+          role="region"
+          aria-label="Zgoda na pliki cookies"
         >
-          <div className="mx-auto max-w-3xl rounded-lg border border-border/40 bg-background/80 backdrop-blur-xl shadow-elevated px-6 py-5 md:px-8 md:py-6">
-            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-6">
-              <p className="text-sm leading-relaxed text-muted-foreground font-sans">
-                {t('cookie.banner.text')}{' '}
-                <Link to="/pages/cookie-policy" className="underline hover:text-foreground transition-colors">
-                  {t('cookie.banner.policy')}
-                </Link>
-              </p>
-              <div className="flex shrink-0 gap-3">
-                <button
-                  onClick={() => handleConsent(false)}
-                  className="rounded-sm border border-foreground/20 px-5 py-2.5 text-xs font-medium uppercase tracking-widest text-foreground/70 transition-colors hover:border-foreground/40 hover:text-foreground"
-                >
-                  {t('cookie.banner.reject')}
-                </button>
-                <button
-                  onClick={() => handleConsent(true)}
-                  className="rounded-sm bg-foreground px-5 py-2.5 text-xs font-medium uppercase tracking-widest text-background transition-opacity hover:opacity-90"
-                >
-                  {t('cookie.banner.accept')}
-                </button>
-              </div>
+          <div className="mx-auto flex max-w-3xl flex-col gap-3 rounded-[4px] border border-border bg-card px-4 py-3 shadow-elevated sm:flex-row sm:items-center sm:gap-6 sm:px-6 sm:py-4">
+            <p className="text-[0.85rem] leading-snug text-muted-foreground sm:text-sm">
+              <span className="sm:hidden">Używam cookies do statystyk i marketingu.</span>
+              <span className="hidden sm:inline">{t('cookie.banner.text')}</span>{' '}
+              <Link to="/pages/cookie-policy" className="underline underline-offset-2 hover:text-foreground">
+                {t('cookie.banner.policy')}
+              </Link>
+            </p>
+            <div className="flex shrink-0 gap-2">
+              <button
+                onClick={() => handleConsent(false)}
+                className="min-h-11 flex-1 rounded-[4px] border border-foreground/30 px-4 text-sm font-medium text-foreground transition-colors hover:border-foreground sm:flex-none"
+              >
+                {t('cookie.banner.reject')}
+              </button>
+              <button
+                onClick={() => handleConsent(true)}
+                className="min-h-11 flex-1 rounded-[4px] bg-foreground px-4 text-sm font-medium text-background transition-opacity hover:opacity-90 sm:flex-none"
+              >
+                {t('cookie.banner.accept')}
+              </button>
             </div>
           </div>
         </motion.div>
