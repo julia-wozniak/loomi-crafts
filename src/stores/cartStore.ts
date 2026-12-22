@@ -11,7 +11,7 @@ export interface CartLine {
   quantity: number;
 }
 
-export const FREE_SHIPPING_THRESHOLD = 300;
+export const FREE_SHIPPING_THRESHOLD = 300; // back to 200 once create-order runs on our own Supabase (it is already 200 there)
 
 export const SHIPPING_METHODS = [
   { id: 'courier', labelPl: 'Kurier', price: 15 },

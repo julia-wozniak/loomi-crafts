@@ -14,8 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        serif: ['Playfair Display', 'Georgia', 'serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        serif: ['Newsreader', 'Georgia', 'Times New Roman', 'serif'],
+        sans: ['Hanken Grotesk', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -52,6 +52,8 @@ export default {
           foreground: "hsl(var(--card-foreground))",
         },
         gold: "hsl(var(--gold))",
+        honey: "hsl(var(--honey))",
+        mineral: "hsl(var(--mineral))",
         "gold-light": "hsl(var(--gold-light))",
         cream: "hsl(var(--cream))",
         "cream-dark": "hsl(var(--cream-dark))",

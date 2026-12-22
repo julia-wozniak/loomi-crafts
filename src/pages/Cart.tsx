@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout';
 import { Button } from '@/components/ui/button';
 import { Trash2, Plus, Minus, ArrowRight, ShoppingBag } from 'lucide-react';
-import { useCartStore, FREE_SHIPPING_THRESHOLD } from '@/stores/cartStore';
+import { useCartStore } from '@/stores/cartStore';
+import { FreeShippingProgress } from '@/components/FreeShippingProgress';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { formatPrice } from '@/lib/catalog/types';
 import { getOptimizedImageUrl } from '@/lib/images';
@@ -51,9 +52,9 @@ const Cart = () => {
                       layout
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="flex gap-4 sm:gap-6 p-4 sm:p-6 bg-cream rounded-sm"
+                      className="flex gap-4 sm:gap-6 p-4 sm:p-6 bg-card rounded-[4px]"
                     >
-                      <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-sm overflow-hidden bg-cream-dark flex-shrink-0">
+                      <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-[3px] overflow-hidden bg-mineral/60 flex-shrink-0">
                         {item.imageUrl && (
                           <img
                             src={getOptimizedImageUrl(item.imageUrl, 240)}
@@ -75,7 +76,7 @@ const Cart = () => {
                         <div className="mt-3 flex items-center gap-1 sm:gap-2">
                           <button
                             onClick={() => updateQuantity(item.handle, item.quantity - 1)}
-                            className="h-11 w-11 flex items-center justify-center border border-border rounded-sm hover:bg-secondary transition-colors"
+                            className="h-11 w-11 flex items-center justify-center border border-border rounded-[4px] hover:bg-muted transition-colors"
                             aria-label={`Zmniejsz ilość: ${item.title}`}
                           >
                             <Minus className="w-4 h-4" />
@@ -83,7 +84,7 @@ const Cart = () => {
                           <span className="w-6 text-center font-medium" aria-live="polite">{item.quantity}</span>
                           <button
                             onClick={() => updateQuantity(item.handle, item.quantity + 1)}
-                            className="h-11 w-11 flex items-center justify-center border border-border rounded-sm hover:bg-secondary transition-colors"
+                            className="h-11 w-11 flex items-center justify-center border border-border rounded-[4px] hover:bg-muted transition-colors"
                             aria-label={`Zwiększ ilość: ${item.title}`}
                           >
                             <Plus className="w-4 h-4" />
@@ -104,7 +105,7 @@ const Cart = () => {
                 </div>
 
                 <div className="lg:col-span-1 min-w-0">
-                  <div className="bg-cream rounded-sm p-5 sm:p-8 lg:sticky lg:top-28">
+                  <div className="bg-card rounded-[4px] p-5 sm:p-8 lg:sticky lg:top-28">
                     <h2 className="font-serif text-xl font-medium mb-6">{t('cart.summary')}</h2>
 
                     <div className="space-y-4 pb-6 border-b border-border">
@@ -118,11 +119,7 @@ const Cart = () => {
                           {shipping === 0 ? t('cart.shipping.free') : formatPrice(shipping)}
                         </span>
                       </div>
-                      {subtotal < FREE_SHIPPING_THRESHOLD && (
-                        <p className="text-xs text-muted-foreground">
-                          Darmowa dostawa od {formatPrice(FREE_SHIPPING_THRESHOLD)}
-                        </p>
-                      )}
+                      <FreeShippingProgress subtotal={subtotal} />
                     </div>
 
                     <div className="flex justify-between py-6 border-b border-border">

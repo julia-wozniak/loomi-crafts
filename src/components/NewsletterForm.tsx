@@ -64,11 +64,12 @@ export const NewsletterForm = ({ variant = 'blog', source = 'blog' }: Newsletter
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder={t('footer.newsletter.placeholder')}
-          className="bg-background border-border focus:border-gold"
+          aria-label="Adres e-mail"
+          className="h-12 rounded-[4px] border-white/20 bg-card text-base text-foreground placeholder:text-muted-foreground"
           disabled={isLoading}
           required
         />
-        <Button variant="luxury" size="sm" disabled={isLoading}>
+        <Button variant="honey" size="lg" disabled={isLoading}>
           {isLoading ? (
             <Loader2 className="w-4 h-4 animate-spin" />
           ) : (

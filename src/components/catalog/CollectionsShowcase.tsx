@@ -1,16 +1,18 @@
-import { useMemo, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { Loader2 } from "lucide-react";
+import { useMemo } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import { useCatalogProducts } from "@/hooks/useCatalog";
-import { COLLECTIONS } from "@/lib/catalog/types";
+import { Skeleton } from "@/components/ui/skeleton";
 import { CatalogProductCard } from "./CatalogProductCard";
+import {
+  SUBCATEGORIES,
+  groupProducts,
+  matchesFilter,
+  parseFilter,
+  type FilterId,
+} from "@/lib/catalog/families";
+import pairingImg from "@/assets/home-pairing.webp";
 
-interface CollectionsShowcaseProps {
-  /** Limit of products shown per collection (all when omitted). */
-  limit?: number;
-}
-
-type FilterId = "all" | (typeof COLLECTIONS)[number]["id"];
 type SortId = "featured" | "price-asc" | "price-desc";
 
 const SORTS: { id: SortId; label: string }[] = [
@@ -20,83 +22,127 @@ const SORTS: { id: SortId; label: string }[] = [
 ];
 
 const ALL_META = {
-  title: "Wszystkie produkty",
-  subtitle: "Świece i dekoracje",
+  title: "Sklep",
   description:
-    "Świece ze 100% wosku pszczelego i dekoracje z gipsu polimerowego, które tworzę ręcznie w małych partiach. Najpiękniej wyglądają razem: świeca na gipsowej podstawce.",
+    "Świece ze 100% wosku pszczelego i dekoracje z gipsu polimerowego, robione ręcznie w małych partiach. Najpiękniej wyglądają razem: świeca na gipsowej podstawce.",
 };
 
-export const CollectionsShowcase = ({ limit }: CollectionsShowcaseProps) => {
-  const [activeId, setActiveId] = useState<FilterId>("all");
-  const [sort, setSort] = useState<SortId>("featured");
-  const reduceMotion = useReducedMotion();
+const DECOR_META = {
+  title: "Dekoracje z gipsu",
+  description: "Podstawki, tacki i figurki z gipsu polimerowego, wykańczane ręcznie. Każdy egzemplarz ma własny rysunek.",
+};
+
+/** After this many cards the grid gets one editorial tile, so long lists breathe. */
+const EDITORIAL_AFTER = 8;
+
+export const CollectionsShowcase = () => {
+  const [params, setParams] = useSearchParams();
+  const filter = parseFilter(params.get("c") ?? params.get("category"));
+  const sort = (SORTS.some((s) => s.id === params.get("sort")) ? params.get("sort") : "featured") as SortId;
   const { data: products = [], isLoading } = useCatalogProducts();
 
-  const active = activeId === "all" ? null : COLLECTIONS.find((c) => c.id === activeId)!;
-  const meta = active ?? ALL_META;
+  const meta =
+    filter === "all" ? ALL_META : filter === "decor" ? DECOR_META : SUBCATEGORIES.find((s) => s.id === filter)!;
 
-  const tabs: { id: FilterId; title: string; count: number }[] = useMemo(() => {
-    const withImage = products.filter((p) => p.image_url);
-    return [
-      { id: "all", title: "Wszystkie", count: withImage.length },
-      ...COLLECTIONS.map((c) => ({
-        id: c.id,
-        title: c.type === "Świece" ? "Świece" : "Dekoracje",
-        count: withImage.filter((p) => p.type === c.type).length,
-      })),
+  const withImage = useMemo(() => products.filter((p) => p.image_url), [products]);
+
+  const chips: { id: FilterId; label: string; count: number }[] = useMemo(() => {
+    const count = (id: FilterId) => groupProducts(withImage.filter((p) => matchesFilter(p, id))).length;
+    const list: { id: FilterId; label: string; count: number }[] = [
+      { id: "all", label: "Wszystko", count: count("all") },
+      ...SUBCATEGORIES.map((s) => ({ id: s.id as FilterId, label: s.short, count: count(s.id) })),
     ];
-  }, [products]);
+    if (filter === "decor") list.splice(1, 0, { id: "decor", label: "Wszystkie dekoracje", count: count("decor") });
+    return list;
+  }, [withImage, filter]);
 
-  const visible = useMemo(() => {
-    const filtered = products.filter((p) => p.image_url && (!active || p.type === active.type));
-    const sorted =
-      sort === "featured"
-        ? filtered
-        : [...filtered].sort((a, b) => (sort === "price-asc" ? a.price_pln - b.price_pln : b.price_pln - a.price_pln));
-    return limit ? sorted.slice(0, limit) : sorted;
-  }, [products, active, sort, limit]);
+  const groups = useMemo(() => {
+    const list = groupProducts(withImage.filter((p) => matchesFilter(p, filter)));
+    if (sort === "featured") return list;
+    return [...list].sort((a, b) => (sort === "price-asc" ? a.minPrice - b.minPrice : b.minPrice - a.minPrice));
+  }, [withImage, filter, sort]);
+
+  const update = (key: "c" | "sort", value: string) => {
+    const next = new URLSearchParams(params);
+    next.delete("category");
+    if (value === "all" || value === "featured") next.delete(key);
+    else next.set(key, value);
+    setParams(next, { replace: true });
+  };
 
   return (
-    <section className="section-padding bg-background">
-      <div className="luxury-container">
-        {/* Toolbar: collection tabs + sorting */}
-        <div className="flex flex-col gap-4 border-b border-border pb-5 md:flex-row md:items-center md:justify-between">
+    <>
+      <section className="luxury-container pb-6 pt-10 md:pt-14">
+        <nav aria-label="Ścieżka nawigacji" className="mb-4 text-sm text-muted-foreground">
+          <Link to="/" className="hover:text-foreground">
+            Strona główna
+          </Link>
+          <span className="mx-2" aria-hidden>
+            /
+          </span>
+          <span className="text-foreground">{filter === "all" ? "Sklep" : meta.title}</span>
+        </nav>
+        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-10">
+          <h1 className="heading-display">{meta.title}</h1>
+          <p className="max-w-xl text-muted-foreground md:text-right">{meta.description}</p>
+        </div>
+      </section>
+
+      {/* Sticky toolbar: chips scroll sideways on phones */}
+      <div className="sticky top-16 z-30 border-y border-border bg-background/95 backdrop-blur-md lg:top-[4.5rem]">
+        <div className="luxury-container flex items-center gap-4 py-2">
           <div
             role="group"
-            aria-label="Filtruj kolekcje"
-            className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 [scrollbar-width:none] md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden"
+            aria-label="Kategorie"
+            className="-mx-5 flex flex-1 gap-2 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden"
           >
-            {tabs.map((tab) => {
-              const selected = activeId === tab.id;
+            {chips.map((chip) => {
+              const selected = filter === chip.id;
               return (
                 <button
-                  key={tab.id}
+                  key={chip.id}
                   type="button"
                   aria-pressed={selected}
-                  onClick={() => setActiveId(tab.id)}
-                  className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full px-5 text-sm font-medium tracking-wide transition-[background-color,color,transform] duration-300 ease-spring active:scale-95 ${
+                  onClick={() => update("c", chip.id)}
+                  className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-4 text-[0.95rem] transition-colors duration-300 ${
                     selected
-                      ? "bg-foreground text-background shadow-card"
-                      : "bg-secondary text-muted-foreground hover:bg-cream-dark hover:text-foreground"
+                      ? "border-foreground bg-foreground text-background"
+                      : "border-border bg-card text-foreground hover:border-foreground/50"
                   }`}
                 >
-                  {tab.title}
-                  <span
-                    className={`rounded-full px-1.5 text-xs ${selected ? "bg-background/20" : "bg-background/70"}`}
-                  >
-                    {tab.count}
-                  </span>
+                  {chip.label}
+                  <span className={`text-sm ${selected ? "text-background/70" : "text-muted-foreground"}`}>{chip.count}</span>
                 </button>
               );
             })}
           </div>
 
-          <label className="flex items-center gap-3 text-sm text-muted-foreground">
-            <span className="shrink-0">Sortuj:</span>
+          <label className="hidden shrink-0 items-center gap-2 text-sm text-muted-foreground md:flex">
+            Sortuj
             <select
               value={sort}
-              onChange={(e) => setSort(e.target.value as SortId)}
-              className="min-h-11 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground transition-colors hover:border-gold/50 md:w-auto"
+              onChange={(e) => update("sort", e.target.value)}
+              className="min-h-11 rounded-[4px] border border-border bg-card px-3 text-[0.95rem] text-foreground hover:border-foreground/50"
+            >
+              {SORTS.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <section className="luxury-container pb-20 pt-6 md:pb-28">
+        <div className="mb-5 flex items-center justify-between gap-4 md:hidden">
+          <p className="text-sm text-muted-foreground">{groups.length} produktów</p>
+          <label className="flex items-center gap-2 text-sm text-muted-foreground">
+            <span className="sr-only">Sortuj</span>
+            <select
+              value={sort}
+              onChange={(e) => update("sort", e.target.value)}
+              className="min-h-11 rounded-[4px] border border-border bg-card px-3 text-base text-foreground"
             >
               {SORTS.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -107,39 +153,69 @@ export const CollectionsShowcase = ({ limit }: CollectionsShowcaseProps) => {
           </label>
         </div>
 
-        {/* Active collection intro */}
-        <motion.div
-          key={activeId}
-          initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-8 max-w-3xl"
-        >
-          <span className="eyebrow text-xs">{meta.subtitle}</span>
-          <h2 className="mt-2 font-serif text-2xl font-medium tracking-[-0.02em] md:text-3xl">{meta.title}</h2>
-          <p className="mt-3 text-sm text-muted-foreground md:text-base">{meta.description}</p>
-        </motion.div>
-
-        {/* Grid */}
         {isLoading ? (
-          <div className="flex justify-center py-20">
-            <Loader2 className="h-8 w-8 animate-spin text-gold" />
+          <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 xl:grid-cols-4 xl:gap-x-6">
+            {Array.from({ length: 8 }, (_, i) => (
+              <div key={i} className="space-y-3">
+                <Skeleton className="aspect-[4/5] rounded-[3px]" />
+                <Skeleton className="h-5 w-32" />
+                <Skeleton className="h-4 w-20" />
+              </div>
+            ))}
           </div>
-        ) : visible.length === 0 ? (
-          <p className="py-16 text-center text-muted-foreground">
-            Ta kolekcja jest właśnie uzupełniana – wróć wkrótce.
-          </p>
+        ) : groups.length === 0 ? (
+          <p className="py-16 text-center text-muted-foreground">Ta kategoria jest właśnie uzupełniana. Zajrzyj wkrótce.</p>
         ) : (
-          <div
-            key={`${activeId}-${sort}`}
-            className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:grid-cols-3 xl:grid-cols-4"
-          >
-            {visible.map((product) => (
-              <CatalogProductCard key={product.id} product={product} />
+          <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 xl:grid-cols-4 xl:gap-x-6">
+            {groups.map((group, i) => (
+              <FragmentWithTile key={group.key} filter={filter} showTile={i === EDITORIAL_AFTER - 1 && groups.length > EDITORIAL_AFTER + 2}>
+                <CatalogProductCard product={group.lead} group={group} priority={i < 4} />
+              </FragmentWithTile>
             ))}
           </div>
         )}
-      </div>
-    </section>
+      </section>
+    </>
+  );
+};
+
+/** Renders a card, followed by the editorial tile when asked. */
+const FragmentWithTile = ({
+  children,
+  showTile,
+  filter,
+}: {
+  children: React.ReactNode;
+  showTile: boolean;
+  filter: FilterId;
+}) => {
+  const toCandles = filter === "trays" || filter === "decor" || filter === "figurines";
+  return (
+  <>
+    {children}
+    {showTile && (
+      <Link
+        to={toCandles ? "/pages/collections?c=candles" : "/pages/collections?c=trays"}
+        className="group relative col-span-2 flex min-h-[22rem] overflow-hidden rounded-[3px] bg-foreground text-background md:min-h-0"
+      >
+        <img
+          src={pairingImg}
+          alt=""
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-700 ease-spring group-hover:scale-[1.03]"
+        />
+        <span className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/20 to-transparent" />
+        <span className="relative mt-auto p-6 md:p-8">
+          <span className="block font-serif text-3xl leading-tight md:text-4xl">Najpiękniej razem</span>
+          <span className="mt-2 block max-w-sm text-background/80">
+            Świeca z wosku pszczelego postawiona na gipsowej podstawce: chroni blat i domyka kompozycję.
+          </span>
+          <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium">
+            {toCandles ? "Dobierz świecę" : "Zobacz podstawki"} <ArrowRight className="h-4 w-4" />
+          </span>
+        </span>
+      </Link>
+    )}
+  </>
   );
 };

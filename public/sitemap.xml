@@ -6,19 +6,19 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://loomicrafts.com/pages/products</loc>
+    <loc>https://loomicrafts.com/pages/collections?c=candles</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://loomicrafts.com/pages/products?category=decor</loc>
+    <loc>https://loomicrafts.com/pages/collections?c=trays</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://loomicrafts.com/pages/products?category=candles</loc>
+    <loc>https://loomicrafts.com/pages/collections?c=figurines</loc>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://loomicrafts.com/pages/why-beeswax</loc>

@@ -2,8 +2,8 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { parseTags, type CatalogProduct } from "@/lib/catalog/types";
 
-const SELECT =
-  "id,handle,title_pl,title_original,type,category,price_pln,weight_grams,dimensions,material,wick,burn_time,image_url,description_html,seo_title,seo_description,tags,sort_order";
+// "*" so optional columns added later (such as `images`) arrive without a code change.
+const SELECT = "*";
 
 /** All publicly visible catalog products, ordered by curated sort order. */
 export function useCatalogProducts() {

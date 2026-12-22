@@ -4,9 +4,9 @@ import { Play } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from '@/components/ui/carousel';
 
-import poster1 from '@/assets/hero-1.jpg';
-import poster2 from '@/assets/hero-2.jpg';
-import poster3 from '@/assets/hero-3.jpg';
+import poster1 from '@/assets/tiktok-1.webp';
+import poster2 from '@/assets/tiktok-2.webp';
+import poster3 from '@/assets/tiktok-3.webp';
 
 const TIKTOK_VIDEOS = [
   { url: 'https://www.tiktok.com/@loomicraftspl/video/7625237720943709473', poster: poster1 },
@@ -25,7 +25,7 @@ const TikTokFacade = ({ url, poster, index }: { url: string; poster: string; ind
   const [active, setActive] = useState(false);
 
   return (
-    <div className="relative aspect-[9/16] w-full overflow-hidden rounded-2xl bg-cream-dark shadow-card">
+    <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[3px] bg-mineral">
       {active ? (
         <iframe
           src={getEmbedUrl(url)}
@@ -49,11 +49,10 @@ const TikTokFacade = ({ url, poster, index }: { url: string; poster: string; ind
             className="h-full w-full object-cover transition-transform duration-700 ease-spring group-hover:scale-[1.04]"
           />
           <span className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
-          <span className="absolute inset-0 bg-[hsl(35_50%_60%/0.15)] mix-blend-multiply" />
-          <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-background/90 text-gold shadow-elevated transition-transform duration-500 ease-spring group-hover:scale-110 group-active:scale-95">
+          <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-card/95 text-foreground transition-transform duration-500 ease-spring group-hover:scale-110 group-active:scale-95">
             <Play className="ml-1 h-6 w-6 fill-current" />
           </span>
-          <span className="absolute bottom-4 left-4 text-xs font-medium uppercase tracking-[0.2em] text-white/90">
+          <span className="absolute bottom-4 left-4 text-sm font-medium text-white/90">
             @loomicraftspl
           </span>
         </button>
@@ -67,7 +66,7 @@ const TikTokSection = () => {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="grain section-padding bg-cream">
+    <section className="section-padding">
       <div className="luxury-container">
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 24 }}
@@ -76,7 +75,7 @@ const TikTokSection = () => {
           transition={{ duration: 0.6 }}
           className="mb-10 text-center"
         >
-          <span className="eyebrow mb-4">TikTok</span>
+          <span className="eyebrow mb-2">TikTok i Instagram</span>
           <h2 className="heading-section text-foreground">{t('tiktok.title')}</h2>
           <p className="mx-auto mt-4 max-w-xl text-muted-foreground">{t('tiktok.description')}</p>
         </motion.div>
@@ -98,7 +97,7 @@ const TikTokSection = () => {
             href="https://www.tiktok.com/@loomicraftspl"
             target="_blank"
             rel="noopener noreferrer"
-            className="link-underline inline-flex min-h-11 items-center gap-2 text-sm font-medium uppercase tracking-wide text-gold"
+            className="link-underline inline-flex min-h-11 items-center gap-2 text-[0.95rem] font-medium"
           >
             @loomicraftspl →
           </a>

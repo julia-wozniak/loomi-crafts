@@ -1,121 +1,116 @@
-import { Link } from 'react-router-dom';
-import { Instagram } from 'lucide-react';
-import { useLanguage } from '@/contexts/LanguageContext';
-import { NewsletterForm } from '@/components/NewsletterForm';
+import { Link } from "react-router-dom";
+import { Instagram } from "lucide-react";
+import { NewsletterForm } from "@/components/NewsletterForm";
+import logo from "@/assets/logo-bone.png";
 
 const TikTokIcon = () => (
-  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+  <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden>
     <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.73a8.19 8.19 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.16z" />
   </svg>
 );
 
-export const Footer = () => {
-  const { t } = useLanguage();
-
-  const footerLinks = {
-    nawigacja: [
-      { key: 'nav.about', path: '/pages/about' },
-      { key: 'nav.faq', path: '/pages/faq' },
-      { key: 'nav.contact', path: '/pages/contact' },
+const COLUMNS: { title: string; links: { label: string; path: string }[] }[] = [
+  {
+    title: "Sklep",
+    links: [
+      { label: "Świece", path: "/pages/collections?c=candles" },
+      { label: "Podstawki i tacki", path: "/pages/collections?c=trays" },
+      { label: "Figurki", path: "/pages/collections?c=figurines" },
+      { label: "Zamówienie indywidualne", path: "/pages/custom-order" },
     ],
-    informacje: [
-      { key: 'footer.delivery', path: '/pages/delivery' },
-      { key: 'footer.returns', path: '/pages/returns' },
-      { key: 'nav.candleCare', path: '/pages/candle-care' },
-      { key: 'footer.privacy', path: '/pages/privacy-policy' },
-      { key: 'footer.cookies', path: '/pages/cookie-policy' },
-      { key: 'footer.terms', path: '/pages/terms' },
+  },
+  {
+    title: "Pracownia",
+    links: [
+      { label: "O mnie", path: "/pages/about" },
+      { label: "Dlaczego wosk pszczeli", path: "/pages/why-beeswax" },
+      { label: "Pielęgnacja świec", path: "/pages/candle-care" },
+      { label: "Dziennik", path: "/pages/blog" },
     ],
-  };
+  },
+  {
+    title: "Pomoc",
+    links: [
+      { label: "Dostawa i płatności", path: "/pages/delivery" },
+      { label: "Zwroty i reklamacje", path: "/pages/returns" },
+      { label: "Najczęstsze pytania", path: "/pages/faq" },
+      { label: "Kontakt", path: "/pages/contact" },
+      { label: "Moje konto", path: "/pages/account" },
+    ],
+  },
+];
 
-  return (
-    <footer className="grain bg-cream-dark border-t border-border">
-      <div className="luxury-container section-padding">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
-          {/* Brand */}
-          <div className="lg:col-span-1">
-            <Link to="/" className="font-serif text-2xl font-medium text-foreground">
-              Loomi Crafts
-            </Link>
-            <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-              {t('footer.description')}
-            </p>
-            <div className="flex gap-4 mt-6">
-              <a
-                href="https://www.instagram.com/loomi.crafts/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="flex h-11 w-11 items-center justify-center rounded-full bg-secondary transition-[background-color,color,transform] duration-300 hover:bg-foreground hover:text-background active:scale-95"
-              >
-                <Instagram className="w-5 h-5" />
-              </a>
-              <a
-                href="https://www.tiktok.com/@loomicraftspl"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="TikTok"
-                className="flex h-11 w-11 items-center justify-center rounded-full bg-secondary transition-[background-color,color,transform] duration-300 hover:bg-foreground hover:text-background active:scale-95"
-              >
-                <TikTokIcon />
-              </a>
-            </div>
-          </div>
+const LEGAL = [
+  { label: "Regulamin", path: "/pages/terms" },
+  { label: "Polityka prywatności", path: "/pages/privacy-policy" },
+  { label: "Polityka cookies", path: "/pages/cookie-policy" },
+];
 
-          {/* Navigation */}
-          <div>
-            <p className="font-serif text-lg font-medium mb-6">{t('footer.navigation')}</p>
-            <ul className="space-y-3">
-              {footerLinks.nawigacja.map((link) => (
-                <li key={link.path}>
-                  <Link
-                    to={link.path}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors link-underline"
-                  >
-                    {t(link.key)}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+const social =
+  "flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-background/85 transition-colors duration-300 hover:border-white/60 hover:text-background";
 
-          {/* Information */}
-          <div>
-            <p className="font-serif text-lg font-medium mb-6">{t('footer.information')}</p>
-            <ul className="space-y-3">
-              {footerLinks.informacje.map((link) => (
-                <li key={link.key}>
-                  <Link
-                    to={link.path}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors link-underline"
-                  >
-                    {t(link.key)}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Newsletter */}
-          <div>
-            <p className="font-serif text-lg font-medium mb-6">{t('footer.newsletter')}</p>
-            <p className="text-sm text-muted-foreground mb-4">
-              {t('footer.newsletter.description')}
-            </p>
-            <NewsletterForm variant="footer" source="footer" />
+export const Footer = () => (
+  <footer className="bg-foreground text-background">
+    <div className="luxury-container py-16 md:py-20">
+      <div className="grid gap-12 lg:grid-cols-[1.3fr_repeat(3,minmax(0,1fr))_1.4fr] lg:gap-10">
+        <div>
+          <Link to="/" className="inline-block rounded-sm" aria-label="Loomi Crafts – strona główna">
+            <img src={logo} alt="Loomi Crafts" className="h-10 w-auto" width={640} height={261} loading="lazy" />
+          </Link>
+          <p className="mt-5 max-w-xs text-[0.95rem] leading-relaxed text-background/70">
+            Świece ze 100% wosku pszczelego i dekoracje z gipsu polimerowego. Robię je sama, ręcznie, w małych partiach.
+          </p>
+          <div className="mt-6 flex gap-3">
+            <a href="https://www.instagram.com/loomi.crafts/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className={social}>
+              <Instagram className="h-5 w-5" />
+            </a>
+            <a href="https://www.tiktok.com/@loomicraftspl" target="_blank" rel="noopener noreferrer" aria-label="TikTok" className={social}>
+              <TikTokIcon />
+            </a>
           </div>
         </div>
 
-        {/* Bottom */}
-        <div className="mt-16 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Loomi Crafts. {t('footer.rights')}
+        <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-3">
+          {COLUMNS.map((col) => (
+            <div key={col.title}>
+              <p className="font-serif text-lg">{col.title}</p>
+              <ul className="mt-3">
+                {col.links.map((link) => (
+                  <li key={link.path}>
+                    <Link
+                      to={link.path}
+                      className="inline-flex min-h-10 items-center text-[0.95rem] text-background/70 transition-colors hover:text-background"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <div>
+          <p className="font-serif text-lg">Listy z pracowni</p>
+          <p className="mb-4 mt-2 text-[0.95rem] text-background/70">
+            Nowe formy i krótkie serie, prosto z pracowni.
           </p>
-          <p className="text-sm text-muted-foreground">
-            {t('footer.tagline')}
-          </p>
+          <NewsletterForm variant="footer" source="footer" />
         </div>
       </div>
-    </footer>
-  );
-};
+
+      <div className="mt-14 flex flex-col gap-4 border-t border-white/15 pt-6 text-sm text-background/60 md:flex-row md:items-center md:justify-between">
+        <p>© {new Date().getFullYear()} Loomi Crafts</p>
+        <ul className="flex flex-wrap gap-x-6 gap-y-1">
+          {LEGAL.map((l) => (
+            <li key={l.path}>
+              <Link to={l.path} className="inline-flex min-h-10 items-center hover:text-background">
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </footer>
+);
