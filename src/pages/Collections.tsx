@@ -5,7 +5,7 @@ import { CollectionsShowcase } from "@/components/catalog/CollectionsShowcase";
 const Collections = () => (
   <Layout>
     <Seo
-      title="Kolekcje — świece z wosku pszczelego i dekoracje z gipsu | Loomi Crafts"
+      title="Kolekcje – świece z wosku pszczelego i dekoracje z gipsu | Loomi Crafts"
       description="Poznaj dekoracje z gipsu polimerowego i świece ze 100% wosku pszczelego, które własnoręcznie tworzę z pasją do pięknych wnętrz."
       path="/pages/collections"
     />

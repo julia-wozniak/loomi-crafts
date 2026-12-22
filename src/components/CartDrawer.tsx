@@ -19,10 +19,10 @@ export const CartDrawer = () => {
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="relative text-white/85 hover:text-white hover:bg-white/10" aria-label="Koszyk">
+        <Button variant="ghost" size="icon" className="relative h-11 w-11 rounded-full text-white/85 hover:text-white hover:bg-white/10" aria-label={totalItems > 0 ? `Koszyk, produktów: ${totalItems}` : "Koszyk"}>
           <ShoppingCart className="h-5 w-5" />
           {totalItems > 0 && (
-            <Badge className="absolute -top-1 -right-1 h-5 w-5 rounded-full p-0 flex items-center justify-center text-xs bg-gold text-background">
+            <Badge className="absolute top-0.5 right-0.5 h-5 min-w-5 rounded-full p-0 px-1 flex items-center justify-center text-[0.7rem] font-semibold bg-white text-gold hover:bg-white shadow-soft">
               {totalItems}
             </Badge>
           )}

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loomi Crafts – nowe ceny</title>
+<meta name="claude:search" content="Raport cenowy sklepu z ręcznie robionymi świecami z wosku pszczelego i tackami z gipsu. Dla każdego z produktów pokazuje obecną i proponowaną cenę, uzasadnienie, cenę za 100 g, nowy opis i dane do zważenia lub zmierzenia. Zawiera porównanie z cenami rynkowymi i instrukcję uruchomienia pliku SQL. Ciepłe, brązowo-kremowe barwy, nagłówki szeryfowe, karty produktów ze zdjęciami.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f8f3ed,#1d1715);--card:light-dark(#fffdfa,#28201d);--ink:light-dark(#2b2523,#f2ebe5);--mute:light-dark(#6e625d,#bdb0a9);
+--gold:light-dark(#875e54,#c99d91);--band:#875e54;--soft:light-dark(#efe5dc,#342925);--line:light-dark(#e4d8ce,#3d312c);
+--up:light-dark(#8a4b1f,#f0b07a);--down:light-dark(#2f6b55,#86d1b3);--warn:light-dark(#fbe9d2,#3e2e1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:12px}
+h3{font-size:20px;line-height:1.2}
+a{color:var(--gold)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{max-width:66ch;color:var(--mute);margin:0 0 20px}
+.note{background:var(--warn);padding:10px max(5vw,16px);font-size:14px}
+.note .in{display:flex;gap:8px;flex-wrap:wrap}
+header{background:var(--band);color:#fff}
+header .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+header h1{font-size:clamp(32px,4.4vw,52px);color:#fff}
+header p{color:#f3e6df;max-width:56ch}
+header img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;box-shadow:0 20px 50px -20px #0007;display:block}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.figs div{border-top:1px solid #ffffff55;padding-top:10px}
+.figs b{display:block;font:600 clamp(28px,3.4vw,40px)/1 "Playfair Display",serif}
+.figs span{font-size:14px;color:#f3e6df}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px)}
+nav a{flex:none;padding:10px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a:hover{background:var(--soft)}
+@media(max-width:900px){nav{position:static}header .in{grid-template-columns:minmax(0,1fr)}header img{aspect-ratio:16/9}}
+ol.steps{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;counter-reset:s}
+ol.steps li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;counter-increment:s}
+ol.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--bg);font-weight:600;margin-bottom:12px}
+ol.steps b{display:block;margin-bottom:4px}
+ol.steps p{margin:0;color:var(--mute);font-size:15px}
+.alt{background:var(--soft)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 20px}
+.ctl button,.ctl select,.ctl input{font:inherit;font-size:16px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px}
+.ctl input{flex:1 1 200px;border-radius:12px}
+.ctl button[aria-pressed=true]{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.count{color:var(--mute);font-size:14px;margin-left:auto}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.top{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:center}
+.top img{width:88px;height:88px;border-radius:12px;object-fit:cover;display:block}
+.top small{color:var(--mute);font-size:13px;display:block}
+.price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:4px}
+.price s{color:var(--mute);font-size:15px}
+.price b{font:600 26px/1 "Playfair Display",serif;white-space:nowrap}
+.pill{font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.pill.up{color:var(--up)}.pill.down{color:var(--down)}
+.why{font-size:14px;color:var(--mute);margin:0;border-left:2px solid var(--line);padding-left:10px}
+.desc p{margin:0 0 8px;font-size:15px}
+.desc ul{margin:0;padding-left:18px;font-size:14px;color:var(--mute)}
+.specs{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.specs span{background:var(--soft);border-radius:8px;padding:3px 8px}
+.specs .est{background:var(--warn)}
+.seo{font-size:13px;color:var(--mute);border-top:1px dashed var(--line);padding-top:10px}
+.seo b{color:var(--ink);font-weight:500}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+.bars{display:grid;gap:10px;margin:20px 0 28px;max-width:900px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:4px 12px;align-items:center}
+.bar span{font-size:14px}
+.bar i{grid-column:1/-1;display:block;height:12px;border-radius:6px;background:var(--gold-light,#b69c96)}
+.bar.loomi i{background:var(--gold)}
+.bar b{text-align:right;font-size:15px;grid-row:1;grid-column:2}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border-radius:12px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px}
+.num{white-space:nowrap}
+.ok{color:var(--down);font-weight:500}.un{color:var(--up)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:16px}
+.rules div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.rules ul{margin:8px 0 0;padding-left:18px}
+pre{overflow-x:auto;background:#241c19;color:#f2ebe5;padding:16px;border-radius:12px;font-size:14px;line-height:1.5}
+.copy{font:inherit;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--gold);color:var(--bg);cursor:pointer}
+footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.figs b{font-size:28px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="note"><div class="in"><b>Nowe ceny, opisy, SEO i tagi działają w sklepie od 22 grudnia 2026.</b> Wartości oznaczone jako szacunek trzeba zważyć lub zmierzyć, zanim trafią do bazy.</div></div>
+
+<header class="band">
+  <div class="in">
+    <div>
+      <p style="margin:0 0 12px">Rewizja katalogu · 38 produktów · grudzień 2026</p>
+      <h1>Koszyk wszystkich produktów drożeje o __PCT__%: z __OLD__ do __NEW__ zł</h1>
+      <p>Podnoszę ceny dużych, pracochłonnych świec, które były wyraźnie poniżej rynku, a obniżam kilka małych form i dwie tacki, które odstawały od reszty kolekcji. Każdy produkt dostaje też nowy opis po polsku, bez dawnych angielskich nazw i bez obietnic zdrowotnych.</p>
+      <div class="figs">
+        <div><b>__UP__</b><span>podwyżek</span></div>
+        <div><b>__DOWN__</b><span>obniżek</span></div>
+        <div><b>__SAME__</b><span>bez zmian</span></div>
+      </div>
+    </div>
+    <img src="__HERO__" alt="Ule w pasiece, z której pochodzi wosk">
+  </div>
+</header>
+
+<nav aria-label="Sekcje"><div class="in">
+  <a href="#todo">Do zrobienia</a><a href="#ceny">Ceny i opisy</a><a href="#rynek">Rynek</a><a href="#zasady">Zasady wyceny</a><a href="#sql">Plik SQL</a>
+</div></nav>
+
+<section class="band" id="todo"><div class="in">
+  <h2>Zanim ceny trafią do sklepu, potrzebne są cztery kroki</h2>
+  <p class="lead">Najwięcej pracy to ważenie i mierzenie. Bez tych danych karta produktu nie pokaże czasu palenia ani wagi.</p>
+  <ol class="steps">
+    <li><b>Zważ __TW__ dekoracji</b><p>Waga w bazie wynosi 0 g. Szacunki z wymiarów i gęstości gipsu są przy każdej karcie.</p></li>
+    <li><b>Sprawdź czas palenia __TB__ świec</b><p>Pole jest puste u wszystkich. Szacunek liczę jako 7–10 g wosku na godzinę, warto zapalić po jednej sztuce.</p></li>
+    <li><b>Zmierz __TD__ produktów bez wymiarów</b><p>Głównie małe świece kształtowe: serce, piwonia, spirala, Twister, Ogród w Rozkwicie.</p></li>
+    <li><b>Przeczytaj opisy i uruchom SQL</b><p>Najpierw próbnie (ROLLBACK), potem naprawdę (COMMIT). Instrukcja jest na dole strony.</p></li>
+  </ol>
+</div></section>
+
+<section class="band alt" id="ceny"><div class="in">
+  <h2>Ceny i opisy produkt po produkcie</h2>
+  <p class="lead">Każda karta pokazuje obecną i nową cenę, powód zmiany, nowy opis oraz tytuł i opis SEO. Szacunki do weryfikacji mają żółte tło.</p>
+  <div class="ctl" role="group" aria-label="Filtry">
+    <button type="button" data-f="all" aria-pressed="true">Wszystkie</button>
+    <button type="button" data-f="up" aria-pressed="false">Podwyżki</button>
+    <button type="button" data-f="down" aria-pressed="false">Obniżki</button>
+    <button type="button" data-f="same" aria-pressed="false">Bez zmian</button>
+    <select id="type" aria-label="Rodzaj produktu"><option value="">Świece i dekoracje</option><option>Świece</option><option>Dekoracje</option></select>
+    <input id="q" type="search" placeholder="Szukaj produktu" aria-label="Szukaj produktu">
+    <span class="count" id="count" aria-live="polite"></span>
+  </div>
+  <div id="list"></div>
+</div></section>
+
+<section class="band" id="rynek"><div class="in">
+  <h2>Na 100 g wosku Loomi wciąż jest blisko pasiek, mimo ręcznego formowania</h2>
+  <p class="lead">Pasieki sprzedają świece odlewane seryjnie za 22–26 zł za 100 g. Nowe ceny Loomi to około 30 zł za 100 g w średnich i dużych świecach, czyli dopłata za ręczną pracę i krótkie serie. Małe formy są droższe w przeliczeniu, bo knot, forma i wykończenie kosztują tyle samo.</p>
+  <div class="bars" id="bars"></div>
+  <h3 style="margin-bottom:12px">Źródła cen (sprawdzone 22 grudnia 2026)</h3>
+  <div class="scroll">
+  <table class="stack">
+    <thead><tr><th>Sklep</th><th>Produkt</th><th>Cena</th><th>Status</th></tr></thead>
+    <tbody>__MARKET_ROWS__</tbody>
+  </table>
+  </div>
+  <p class="lead" style="margin-top:12px;font-size:14px">Ceny „niepotwierdzone” pochodzą z fragmentów wyników wyszukiwania. Strony Allegro i Etsy blokują automatyczny odczyt, więc warto je sprawdzić ręcznie.</p>
+</div></section>
+
+<section class="band alt" id="zasady"><div class="in">
+  <h2>Ceny liczę według jednej reguły, więc da się je łatwo przeliczyć</h2>
+  <div class="rules">
+    <div><h3>Świece</h3><ul>
+      <li>12 zł bazy (knot, forma, pakowanie) + 25 zł za każde 100 g wosku.</li>
+      <li>Powyżej 250 g: 18 zł za każde dodatkowe 100 g.</li>
+      <li>Jedna podwyżka maksymalnie o 20%.</li>
+      <li>Ceny kończą się na 5 lub 9.</li>
+    </ul></div>
+    <div><h3>Tacki i podstawki</h3><ul>
+      <li>Bąbelkowe Ø 14 cm, jednokolorowe: 49 zł.</li>
+      <li>Marmurkowe i wielokolorowe: 55 zł (więcej pracy przy pigmencie).</li>
+      <li>Ta sama forma w wersji marmurkowej: +5 zł.</li>
+      <li>Większe formy (chmurka, miłorząb, owalne): bez zmian.</li>
+    </ul></div>
+    <div><h3>Zamówienia</h3><ul>
+      <li>Funkcja create-order pobiera cenę z bazy na serwerze.</li>
+      <li>Nowa cena zadziała więc od razu w koszyku i w płatności.</li>
+      <li>Koszyki otwarte przed zmianą przeliczą się przy zamówieniu.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="sql"><div class="in">
+  <h2>Plik SQL jest gotowy, szacunki są w nim zakomentowane</h2>
+  <p class="lead">Plik leży w repozytorium w <code>scripts/sql/2026-12-catalog-update.sql</code>, poza folderem migracji, więc nic nie uruchomi się samo. Sekcja A zmienia ceny, opisy, SEO i tagi wszystkich 38 produktów. Sekcja B zawiera szacunki czasu palenia i wagi: odkomentuj tylko te linie, które sprawdzisz, a w miejsce NULL wpisz zmierzoną wagę.</p>
+  <ol class="steps">
+    <li><b>Otwórz SQL Editor w Supabase</b><p>Projekt sklepu → SQL Editor → New query, wklej zawartość pliku.</p></li>
+    <li><b>Uruchom próbnie</b><p>Zamień ostatnią linię COMMIT na ROLLBACK i uruchom. Błąd oznacza, że nic się nie zmieniło.</p></li>
+    <li><b>Uruchom naprawdę</b><p>Przywróć COMMIT i uruchom ponownie. Plik sam sprawdza, że w bazie jest dokładnie 38 produktów.</p></li>
+  </ol>
+  <p style="margin-top:20px"><button class="copy" id="copy" type="button">Kopiuj polecenie próbne</button> <span id="copied" aria-live="polite" style="color:var(--mute);font-size:14px"></span></p>
+  <pre id="code">-- uruchom w terminalu w folderze repozytorium, jeśli masz psql:
+sed 's/^COMMIT;$/ROLLBACK;/' scripts/sql/2026-12-catalog-update.sql | psql "$SUPABASE_DB_URL"</pre>
+</div></section>
+
+<footer><div class="in">Ceny rynkowe zebrane 22 grudnia 2026 r. Szacunki wagi i czasu palenia są obliczone, nie zmierzone. Raport wygenerowany z <code>scripts/catalog-update/products.py</code>.</div></footer>
+
+<script>
+{
+const rows=__DATA__;
+const bars=__BARS__;
+const zl=n=>n.toLocaleString('pl-PL',{minimumFractionDigits:0,maximumFractionDigits:2})+' zł';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kind=r=>r.new>r.old?'up':r.new<r.old?'down':'same';
+const list=document.getElementById('list'),count=document.getElementById('count'),q=document.getElementById('q'),type=document.getElementById('type');
+let f='all';
+const card=r=>{
+  const k=kind(r),d=r.new-r.old,pc=Math.round(d/r.old*100);
+  const pill=k==='same'?'<span class="pill">bez zmian</span>':`<span class="pill ${k}">${d>0?'+':'−'}${zl(Math.abs(d))} (${d>0?'+':'−'}${Math.abs(pc)}%)</span>`;
+  const sp=[];
+  if(r.w)sp.push(`<span>${esc(r.w)} g</span>`);
+  if(r.dim)sp.push(`<span>${esc(r.dim)}</span>`);
+  if(r.p100n)sp.push(`<span>${esc(r.p100n.toLocaleString('pl-PL'))} zł / 100 g</span>`);
+  for(const[key,v]of Object.entries(r.est||{}))sp.push(`<span class="est">${key==='burn_time'?'Czas palenia':'Waga'}: ${esc(v)}</span>`);
+  for(const t of r.todo||[])sp.push(`<span class="est">do zrobienia: ${esc(t)}</span>`);
+  return `<article class="p">
+    <div class="top"><img src="${r.img}" alt="" loading="lazy" width="88" height="88"><div><small>${esc(r.type)}</small><h3>${esc(r.t)}</h3>
+    <div class="price">${k==='same'?'':`<s>${zl(r.old)}</s>`}<b>${zl(r.new)}</b>${pill}</div></div></div>
+    <p class="why">${esc(r.why)}</p>
+    <div class="specs">${sp.join('')}</div>
+    <div class="desc">${r.desc.map(p=>`<p>${esc(p)}</p>`).join('')}<ul>${r.uses.map(u=>`<li>${esc(u)}</li>`).join('')}</ul></div>
+    <div class="seo"><b>SEO:</b> ${esc(r.seo_t)}<br>${esc(r.seo_d)}</div>
+  </article>`;
+};
+const shown=()=>{const s=q.value.trim().toLowerCase();return rows.filter(r=>(f==='all'||kind(r)===f)&&(!type.value||r.type===type.value)&&(!s||(r.t+' '+r.h).toLowerCase().includes(s)))};
+const draw=()=>{const v=shown();list.innerHTML=v.length?v.map(card).join(''):'<p class="empty">Brak produktów dla tych filtrów.</p>';count.textContent=`${v.length} z ${rows.length}`};
+for(const b of document.querySelectorAll('[data-f]'))b.addEventListener('click',()=>{f=b.dataset.f;for(const x of document.querySelectorAll('[data-f]'))x.setAttribute('aria-pressed',x===b);draw()});
+q.addEventListener('input',draw);type.addEventListener('change',draw);
+draw();
+const max=Math.max(...bars.map(b=>b.v))*1.08;
+document.getElementById('bars').innerHTML=bars.map(b=>`<div class="bar ${b.kind}"><span>${esc(b.label)}${b.ok?'':' (niepotwierdzone)'}</span><b>${b.v.toLocaleString('pl-PL')} zł</b><i style="width:${(b.v/max*100).toFixed(1)}%"></i></div>`).join('');
+const cp=document.getElementById('copy');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('code').textContent);document.getElementById('copied').textContent='Skopiowano'}catch{document.getElementById('copied').textContent='Zaznacz tekst poniżej i skopiuj ręcznie'}});
+addEventListener('claude:export',e=>e.detail.setRows('#list',rows.map(r=>({Produkt:r.t,Rodzaj:r.type,'Cena obecna':zl(r.old),'Cena nowa':zl(r.new),'zł/100 g':r.p100n??'',Powód:r.why,Opis:r.desc.join(' '),Zastosowania:r.uses.join(', '),'SEO tytuł':r.seo_t,'SEO opis':r.seo_d,Szacunki:Object.values(r.est||{}).join('; '),'Do zrobienia':(r.todo||[]).join(', ')}))));
+}
+</script>
+</body>
+</html>

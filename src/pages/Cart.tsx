@@ -43,17 +43,17 @@ const Cart = () => {
                 </Button>
               </div>
             ) : (
-              <div className="grid lg:grid-cols-3 gap-12">
-                <div className="lg:col-span-2 space-y-6">
+              <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-3 gap-8 lg:gap-12">
+                <div className="lg:col-span-2 space-y-4 sm:space-y-6 min-w-0">
                   {items.map((item) => (
                     <motion.div
                       key={item.handle}
                       layout
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="flex gap-6 p-6 bg-cream rounded-sm"
+                      className="flex gap-4 sm:gap-6 p-4 sm:p-6 bg-cream rounded-sm"
                     >
-                      <div className="w-24 h-24 rounded-sm overflow-hidden bg-cream-dark flex-shrink-0">
+                      <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-sm overflow-hidden bg-cream-dark flex-shrink-0">
                         {item.imageUrl && (
                           <img
                             src={getOptimizedImageUrl(item.imageUrl, 240)}
@@ -62,7 +62,7 @@ const Cart = () => {
                           />
                         )}
                       </div>
-                      <div className="flex-1">
+                      <div className="flex-1 min-w-0">
                         <span className="text-xs font-medium tracking-[0.15em] uppercase text-muted-foreground">
                           {item.type === 'Świece' ? 'Wosk pszczeli' : 'Gips polimerowy'}
                         </span>
@@ -72,39 +72,39 @@ const Cart = () => {
                           </Link>
                         </h2>
                         <p className="text-lg font-medium mt-2 text-gold">{formatPrice(item.price)}</p>
-                      </div>
-                      <div className="flex flex-col items-end justify-between">
-                        <button
-                          onClick={() => removeItem(item.handle)}
-                          className="p-2 text-muted-foreground hover:text-destructive transition-colors"
-                          aria-label={`Usuń ${item.title} z koszyka`}
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                        <div className="flex items-center gap-3">
+                        <div className="mt-3 flex items-center gap-1 sm:gap-2">
                           <button
                             onClick={() => updateQuantity(item.handle, item.quantity - 1)}
-                            className="p-1 border border-border rounded-sm hover:bg-secondary transition-colors"
+                            className="h-11 w-11 flex items-center justify-center border border-border rounded-sm hover:bg-secondary transition-colors"
                             aria-label={`Zmniejsz ilość: ${item.title}`}
                           >
                             <Minus className="w-4 h-4" />
                           </button>
-                          <span className="w-8 text-center font-medium">{item.quantity}</span>
+                          <span className="w-6 text-center font-medium" aria-live="polite">{item.quantity}</span>
                           <button
                             onClick={() => updateQuantity(item.handle, item.quantity + 1)}
-                            className="p-1 border border-border rounded-sm hover:bg-secondary transition-colors"
+                            className="h-11 w-11 flex items-center justify-center border border-border rounded-sm hover:bg-secondary transition-colors"
                             aria-label={`Zwiększ ilość: ${item.title}`}
                           >
                             <Plus className="w-4 h-4" />
                           </button>
                         </div>
                       </div>
+                      <div className="flex flex-col items-end">
+                        <button
+                          onClick={() => removeItem(item.handle)}
+                          className="h-11 w-11 -mr-2 -mt-2 flex items-center justify-center rounded-full text-muted-foreground hover:text-destructive transition-colors"
+                          aria-label={`Usuń ${item.title} z koszyka`}
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
                     </motion.div>
                   ))}
                 </div>
 
-                <div className="lg:col-span-1">
-                  <div className="bg-cream rounded-sm p-8 sticky top-28">
+                <div className="lg:col-span-1 min-w-0">
+                  <div className="bg-cream rounded-sm p-5 sm:p-8 lg:sticky lg:top-28">
                     <h2 className="font-serif text-xl font-medium mb-6">{t('cart.summary')}</h2>
 
                     <div className="space-y-4 pb-6 border-b border-border">

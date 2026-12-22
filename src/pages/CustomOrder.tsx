@@ -122,7 +122,7 @@ const CustomOrder = () => {
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     {productTypes.map((type) => (
                       <button key={type.id} type="button" onClick={() => setSelectedType(type.id)} disabled={isLoading}
-                        className={`p-4 text-sm font-medium rounded-sm border transition-all duration-300 ${selectedType === type.id ? 'border-gold bg-gold/10 text-foreground' : 'border-border bg-background text-muted-foreground hover:border-gold/50'}`}>
+                        className={`p-4 text-sm font-medium rounded-sm border transition-[border-color,background-color,color] duration-300 ${selectedType === type.id ? 'border-gold bg-gold/10 text-foreground' : 'border-border bg-background text-muted-foreground hover:border-gold/50'}`}>
                         {type.name}
                       </button>
                     ))}

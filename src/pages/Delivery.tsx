@@ -86,7 +86,6 @@ const Delivery = () => {
               <ul className="list-disc list-inside space-y-2 pl-2">
                 <li>{t('delivery.payment.item1')}</li>
                 <li>{t('delivery.payment.item2')}</li>
-                <li>{t('delivery.payment.item3')}</li>
               </ul>
               <p className="text-sm">{t('delivery.payment.note')}</p>
             </div>

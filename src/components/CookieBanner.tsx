@@ -21,7 +21,7 @@ export const CookieBanner = () => {
     try {
       localStorage.setItem(CONSENT_KEY, accepted ? 'accepted' : 'rejected');
     } catch {
-      /* storage unavailable — keep the choice for this session only */
+      /* storage unavailable – keep the choice for this session only */
     }
     setVisible(false);
   };
