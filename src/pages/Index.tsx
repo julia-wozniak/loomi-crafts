@@ -120,8 +120,11 @@ const Index = () => {
       {/* Hero: editorial split, photo bleeds to the right edge */}
       <section className="grid lg:min-h-[calc(100svh-6.75rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <div className="order-2 flex flex-col justify-center px-5 pb-12 pt-8 sm:px-8 lg:order-1 lg:py-16 lg:pl-[max(3rem,calc((100vw-1360px)/2+3rem))] lg:pr-16">
-          <p className="eyebrow">{t("hero.subtitle")}</p>
-          <h1 className="heading-display mt-3 max-w-[14ch] lg:text-[clamp(3rem,1rem+3.4vw,4.75rem)]">
+          <p className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.22em] text-gold">
+            <span aria-hidden="true" className="h-px w-10 bg-gold/60" />
+            {t("hero.subtitle")}
+          </p>
+          <h1 className="heading-display mt-7 max-w-[14ch] lg:mt-9 lg:text-[clamp(3rem,1rem+3.4vw,4.75rem)]">
             Świece z wosku pszczelego i gipsowe podstawki
           </h1>
           <p className="mt-3 font-serif text-xl italic text-muted-foreground md:text-2xl">robione ręcznie, w małych partiach</p>
