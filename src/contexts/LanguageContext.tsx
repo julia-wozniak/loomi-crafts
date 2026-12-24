@@ -532,7 +532,7 @@ const translations: Record<Language, Record<string, string>> = {
     'terms.s7.p1': 'Świece należy palić zgodnie z instrukcją dołączoną do paczki. Sprzedawca nie ponosi odpowiedzialności za szkody wynikłe z pozostawienia zapalonej świecy bez nadzoru lub użytkowania niezgodnego z zasadami bezpieczeństwa.',
     'terms.s8.title': '8. Postanowienia końcowe',
     'terms.s8.p1': 'W sprawach nieuregulowanych stosuje się Kodeks Cywilny oraz Ustawę o prawach konsumenta.',
-    'terms.s8.p2': 'Regulamin obowiązuje od dnia 11.02.2026.',
+    'terms.s8.p2': 'Regulamin obowiązuje od dnia 24.12.2026.',
     
     // Privacy Policy page
     'privacy.subtitle': 'Dokumenty',
@@ -1135,7 +1135,7 @@ const translations: Record<Language, Record<string, string>> = {
     'terms.s7.p1': 'Candles should be burned according to the instructions included in the package. The Seller is not responsible for damages resulting from leaving a burning candle unattended or use inconsistent with safety rules.',
     'terms.s8.title': '8. Final provisions',
     'terms.s8.p1': 'In matters not regulated, the Civil Code and the Consumer Rights Act apply.',
-    'terms.s8.p2': 'The terms are effective from February 11, 2026.',
+    'terms.s8.p2': 'The terms are effective from December 24, 2026.',
     
     // Privacy Policy page
     'privacy.subtitle': 'Documents',
@@ -1736,7 +1736,7 @@ const translations: Record<Language, Record<string, string>> = {
     'terms.s7.p1': 'Las velas deben quemarse según las instrucciones incluidas en el paquete. La Vendedora no es responsable de los daños resultantes de dejar una vela encendida sin supervisión o uso no conforme con las normas de seguridad.',
     'terms.s8.title': '8. Disposiciones finales',
     'terms.s8.p1': 'En asuntos no regulados, se aplican el Código Civil y la Ley de Derechos del Consumidor.',
-    'terms.s8.p2': 'Los términos son efectivos desde el 11 de febrero de 2026.',
+    'terms.s8.p2': 'Los términos son efectivos desde el 24 de diciembre de 2026.',
     
     // Privacy Policy page
     'privacy.subtitle': 'Documentos',
