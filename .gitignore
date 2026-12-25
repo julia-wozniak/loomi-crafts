@@ -36,3 +36,6 @@ __pycache__/
 
 # Pricing audit: private costs and margins, never publish
 pricing-audit/
+
+# Full-size product photos, kept locally only
+photo-originals/

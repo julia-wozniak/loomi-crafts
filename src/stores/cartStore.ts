@@ -98,7 +98,17 @@ export const useCartStore = create<CartStore>()(
     }),
     {
       name: 'loomi-cart',
-      version: 1,
+      version: 2,
+      // Carts saved before the photos moved still point at the old Shopify addresses.
+      migrate: (saved) => {
+        const state = saved as Pick<CartStore, 'items' | 'shippingMethod'>;
+        return {
+          ...state,
+          items: (state.items ?? []).map((i) =>
+            i.imageUrl?.includes('cdn.shopify.com') ? { ...i, imageUrl: `/catalog/${i.handle}.jpg` } : i,
+          ),
+        } as CartStore;
+      },
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({ items: state.items, shippingMethod: state.shippingMethod }),
     },
