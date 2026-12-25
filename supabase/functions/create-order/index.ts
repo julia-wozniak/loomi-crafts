@@ -1,6 +1,7 @@
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { z } from "npm:zod@3.23.8";
+import { customerEmail, sendEmail, shopEmail, type OrderEmailData } from "../_shared/order-email.ts";
 
 const FREE_SHIPPING_THRESHOLD = 200;
 const SHIPPING_RATES: Record<string, number> = {
@@ -39,6 +40,31 @@ function orderNumber(): string {
   const stamp = `${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, "0")}${String(d.getUTCDate()).padStart(2, "0")}`;
   const rand = Math.random().toString(36).slice(2, 8).toUpperCase();
   return `LC-${stamp}-${rand}`;
+}
+
+// The endpoint is public: stop confirming to one address after this many orders in an hour.
+const MAX_CONFIRMATIONS_PER_HOUR = 5;
+
+// deno-lint-ignore no-explicit-any
+async function notify(admin: any, order: OrderEmailData) {
+  const apiKey = Deno.env.get("RESEND_API_KEY");
+  if (!apiKey) {
+    console.error(`No emails for ${order.orderNumber}: RESEND_API_KEY is not set`);
+    return;
+  }
+  const { count, error } = await admin
+    .from("orders")
+    .select("id", { count: "exact", head: true })
+    .eq("email", order.customer.email)
+    .gt("created_at", new Date(Date.now() - 3600_000).toISOString());
+
+  const emails = [shopEmail(order)];
+  if (!error && (count ?? 0) <= MAX_CONFIRMATIONS_PER_HOUR) emails.push(customerEmail(order));
+
+  const results = await Promise.allSettled(emails.map((e) => sendEmail(e, apiKey)));
+  for (const r of results) {
+    if (r.status === "rejected") console.error(`Email for ${order.orderNumber} failed:`, r.reason?.message ?? r.reason);
+  }
 }
 
 Deno.serve(async (req) => {
@@ -140,6 +166,17 @@ Deno.serve(async (req) => {
       .insert(lines.map((l) => ({ ...l, order_id: order.id })));
 
     if (itemsError) throw itemsError;
+
+    // The order is already saved, so an email problem is logged and never fails the order.
+    await notify(admin, {
+      orderNumber: order.order_number,
+      lines,
+      subtotal,
+      shipping,
+      total,
+      shippingMethod,
+      customer,
+    });
 
     return json({
       orderNumber: order.order_number,

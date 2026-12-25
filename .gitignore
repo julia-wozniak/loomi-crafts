@@ -33,3 +33,6 @@ dist-ssr
 # Regenerable intermediates (photo tool)
 .tmp/
 __pycache__/
+
+# Pricing audit: private costs and margins, never publish
+pricing-audit/

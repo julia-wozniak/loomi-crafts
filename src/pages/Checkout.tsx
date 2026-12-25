@@ -72,37 +72,7 @@ const Checkout = () => {
     const orderNumber: string = data.orderNumber;
     const total: number = Number(data.total);
 
-    // Notify the shop by email. The order is already saved, so a failed email must not block the customer.
-    const shippingLabel = SHIPPING_METHODS.find((m) => m.id === shippingMethod)?.labelPl ?? shippingMethod;
-    const message = [
-      `Nowe zamówienie ${orderNumber} (do opłacenia BLIK / przelewem)`,
-      '',
-      ...items.map((i) => `${i.quantity} × ${i.title}`),
-      '',
-      `Produkty: ${formatPrice(Number(data.subtotal))}`,
-      `Dostawa (${shippingLabel}): ${formatPrice(Number(data.shipping))}`,
-      `Razem: ${formatPrice(total)}`,
-      '',
-      `${customer.firstName} ${customer.lastName}`,
-      `E-mail: ${customer.email}`,
-      customer.phone ? `Telefon: ${customer.phone}` : null,
-      `Adres: ${customer.addressLine1}${customer.addressLine2 ? `, ${customer.addressLine2}` : ''}, ${customer.postalCode} ${customer.city}, ${customer.country}`,
-      customer.notes ? `\nUwagi: ${customer.notes}` : null,
-    ]
-      .filter((line) => line !== null)
-      .join('\n');
-
-    await supabase.functions
-      .invoke('send-contact-email', {
-        body: {
-          name: `${customer.firstName} ${customer.lastName}`,
-          email: customer.email,
-          subject: `Nowe zamówienie ${orderNumber}`,
-          message,
-        },
-      })
-      .catch(() => undefined);
-
+    // create-order also emails the shop and the customer.
     clearCart();
     navigate(`/pages/checkout/success?order=${encodeURIComponent(orderNumber)}&total=${total}`);
   };
